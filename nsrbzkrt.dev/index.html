@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Home</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <style>
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+                font-family: 'Space Grotesk', sans-serif;
+            }
+            body {
+                background-color: #101010;
+                color: #e2e8f0;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                align-items: center;
+                padding: 20px;
+            }
+            .top-bar {
+                width: 100%;
+                max-width: 960px;
+                background-color: #1C1C1C;
+                border: 2px solid #2A2A2A;
+                border-radius: 20px;
+                padding: 16px 24px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .brand-wrapper {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            .logo {
+                font-size: 16px;
+                font-weight: 400;
+                color: #f1f5f9;
+                text-decoration: none;
+            }
+            .live-dot {
+                width: 9px;
+                height: 9px;
+                border-radius: 50%;
+                background-color: #00f677;
+                cursor: help;
+                transition: background-color 0.3s ease;
+            }
+            .live-dot.busy {
+                background-color: #f59e0b;
+            }
+            .nav-links {
+                display: flex;
+                gap: 20px;
+                list-style: none;
+            }
+            .nav-links a {
+                font-size: 14px;
+                color: #cfcfcf;
+                text-decoration: none;
+                transition: color 0.2s;
+            }
+            .nav-links a:hover {
+                color: #ffffff;
+            }
+            .main-content {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex: 1;
+                width: 100%;
+            }
+            .hero-box {
+                background-color: #1C1C1C;
+                border: 2px solid #2A2A2A;
+                border-radius: 20px;
+                padding: 30px;
+                text-align: center;
+                max-width: 450px;
+                width: 100%;
+            }
+            .hero-box h1 {
+                font-size: 18px;
+                font-weight: 600;
+                color: #f1f5f9;
+                margin-bottom: 8px;
+            }
+            .hero-box p {
+                font-size: 13px;
+                color: #888888;
+                font-family: monospace;
+            }
+            .footer {
+                font-size: 12px;
+                color: #555555;
+            }
+        </style>
+    </head>
+    <body>
+
+        <header class="top-bar">
+            <div class="brand-wrapper">
+                <a href="https://nsrbzkrt.dev" class="logo"><b style="color: #ffffff;">nsrbzkrt</b></a>
+                <span class="live-dot" id="live-status-dot" title="Checking status..."></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="https://github.com/nsrbzkrt">GitHub</a></li>
+                <li><a href="https://nsrbzkrt.dev/projects/">Projects</a></li>
+                <li><a href="https://about.nsrbzkrt.dev">About</a></li>
+                <li><a href="https://contact.nsrbzkrt.dev">Contact</a></li>
+            </ul>
+        </header>
+
+        <main class="main-content">
+            <div class="hero-box">
+                <h1>nsrbzkrt.dev</h1>
+                <p>sys_init // under construction</p>
+            </div>
+        </main>
+
+        <footer class="footer">
+            © 2026 Ensar Bozkurt
+        </footer>
+
+        <script>
+            function syncStatus() {
+                const now = new Date();
+                const trTime = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }));
+                const day = trTime.getDay();
+                const hour = trTime.getHours();
+                const isWeekend = (day === 0 || day === 6);
+
+                const dot = document.getElementById('live-status-dot');
+                let isBusy = false;
+                let statusText = 'Available';
+
+                if (isWeekend) {
+                    if (hour >= 0 && hour < 7) {
+                        isBusy = true;
+                        statusText = 'Busy, sleeping';
+                    }
+                } else {
+                    if (hour >= 23 || hour < 7) {
+                        isBusy = true;
+                        statusText = 'Busy, sleeping';
+                    } else if (hour >= 8 && hour < 17) {
+                        isBusy = true;
+                        statusText = 'Busy, at school (Available after 17:00)';
+                    }
+                }
+
+                if (isBusy) {
+                    dot.classList.add('busy');
+                } else {
+                    dot.classList.remove('busy');
+                }
+                dot.title = statusText;
+            }
+
+            syncStatus();
+            setInterval(syncStatus, 60000);
+        </script>
+
+    </body>
+</html>
