@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Contact Me</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <style>
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+                font-family: 'Space Grotesk', sans-serif;
+            }
+            body {
+                background-color: #101010;
+                color: #e2e8f0;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                align-items: center;
+                padding: 20px;
+            }
+            .top-bar {
+                width: 100%;
+                max-width: 960px;
+                background-color: #1C1C1C;
+                border: 2px solid #2A2A2A;
+                border-radius: 20px;
+                padding: 16px 24px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .brand-wrapper {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            .logo {
+                font-size: 16px;
+                font-weight: 400;
+                color: #f1f5f9;
+                text-decoration: none;
+            }
+            .live-dot {
+                width: 9px;
+                height: 9px;
+                border-radius: 50%;
+                background-color: #00f677;
+                cursor: help;
+                transition: background-color 0.3s ease;
+            }
+            .live-dot.busy {
+                background-color: #f59e0b;
+            }
+            .nav-links {
+                display: flex;
+                gap: 20px;
+                list-style: none;
+            }
+            .nav-links a {
+                font-size: 14px;
+                color: #cfcfcf;
+                text-decoration: none;
+                transition: color 0.2s;
+            }
+            .nav-links a:hover {
+                color: #ffffff;
+            }
+            .container {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+                max-width: 720px;
+                width: 100%;
+                margin: 20px 0;
+            }
+            .card {
+                background-color: #1C1C1C;
+                border: 2px solid #2A2A2A;
+                border-radius: 28px;
+                padding: 24px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                gap: 16px;
+            }
+            .card-full {
+                grid-column: span 2;
+            }
+            .card-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .format-switch {
+                display: inline-flex;
+                background-color: #1C1C1C;
+                border: 2px solid #303030;
+                border-radius: 10px;
+                padding: 2px;
+                gap: 2px;
+            }
+            .format-btn {
+                background: transparent;
+                border: none;
+                color: #777777;
+                font-size: 11px;
+                font-weight: 600;
+                padding: 4px 8px;
+                border-radius: 7px;
+                cursor: pointer;
+                transition: background-color 0.2s, color 0.2s;
+            }
+            .format-btn.active {
+                background-color: #2A2A2A;
+                color: #f1f5f9;
+            }
+            .format-btn:hover:not(.active) {
+                color: #cfcfcf;
+            }
+            .label {
+                font-size: 14px;
+                font-weight: 500;
+                color: #888888;
+                letter-spacing: 0.3px;
+            }
+            .time-display {
+                font-size: 32px;
+                font-weight: 600;
+                color: #f1f5f9;
+                letter-spacing: 1px;
+            }
+            .status-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                background-color: #2A2A2A;
+                border: 2px solid #3A3A3A;
+                padding: 6px 12px;
+                border-radius: 12px;
+                font-size: 13px;
+                color: #cfcfcf;
+                width: fit-content;
+            }
+            .dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background-color: #00f677;
+                flex-shrink: 0;
+            }
+            .dot.busy {
+                background-color: #f59e0b;
+            }
+            .email-box {
+                background-color: #2A2A2A;
+                border: 2px solid #3A3A3A;
+                border-radius: 16px;
+                padding: 14px 18px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+            .email-link {
+                color: #f1f5f9;
+                text-decoration: none;
+                font-size: 16px;
+                font-weight: 500;
+                word-break: break-all;
+            }
+            .btn-group {
+                display: flex;
+                gap: 8px;
+                flex-shrink: 0;
+            }
+            .action-btn {
+                background-color: #252525;
+                border: 2px solid #3A3A3A;
+                color: #cfcfcf;
+                padding: 8px 14px;
+                border-radius: 10px;
+                font-size: 13px;
+                text-decoration: none;
+                cursor: pointer;
+                transition: background 0.2s, color 0.2s;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .action-btn:hover {
+                background-color: #3A3A3A;
+                color: #ffffff;
+            }
+            .info-text {
+                font-size: 14px;
+                color: #cfcfcf;
+                line-height: 1.5;
+            }
+            .sub-note {
+                font-size: 12px;
+                color: #777777;
+                line-height: 1.4;
+            }
+            .matrix-link {
+                color: #f1f5f9;
+                text-decoration: underline;
+                text-underline-offset: 4px;
+            }
+            .footer {
+                font-size: 12px;
+                color: #555555;
+            }
+            @media (max-width: 700px) {
+                .container {
+                    grid-template-columns: 1fr;
+                }
+                .card-full {
+                    grid-column: span 1;
+                }
+            }
+        </style>
+    </head>
+    <body>
+
+        <header class="top-bar">
+            <div class="brand-wrapper">
+                <a href="https://nsrbzkrt.dev" class="logo">nsrbzkrt</a>
+                <span class="live-dot" id="live-status-dot" title="Checking status..."></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="https://github.com/nsrbzkrt">GitHub</a></li>
+                <li><a href="https://nsrbzkrt.dev/projects/">Projects</a></li>
+                <li><a href="https://about.nsrbzkrt.dev">About</a></li>
+                <li><a href="https://contact.nsrbzkrt.dev"><b style="color: #fff;">Contact</b></a></li>
+            </ul>
+        </header>
+
+        <div class="container">
+            <!-- Direct Mail -->
+            <div class="card card-full">
+                <span class="label">Direct Mail</span>
+                <div class="email-box">
+                    <a href="mailto:personal@nsrbzkrt.dev" class="email-link">personal@nsrbzkrt.dev</a>
+                    <div class="btn-group">
+                        <button class="action-btn" id="copy-btn" onclick="copyEmail()">Copy</button>
+                        <a href="mailto:personal@nsrbzkrt.dev" class="action-btn">Mail Me</a>
+                    </div>
+                </div>
+                <p class="info-text">Feel free to reach out for projects, ideas, or just a chat. I read everything, literally everything.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="label">Local Time (TR / UTC+3)</span>
+                    <div class="format-switch">
+                        <button class="format-btn active" id="btn-24" onclick="setTimeFormat(false)">24h</button>
+                        <button class="format-btn" id="btn-12" onclick="setTimeFormat(true)">12h</button>
+                    </div>
+                </div>
+                <div class="time-display" id="local-time">--:--:--</div>
+                <div class="status-badge">
+                    <span class="dot" id="status-dot"></span>
+                    <span id="status-text">Checking status...</span>
+                </div>
+                <p class="sub-note">Usually active after 17:00 on weekdays and throughout the day on weekends.</p>
+            </div>
+
+            <div class="card">
+                <span class="label">Fastest Ping</span>
+                <p class="info-text">If you want a quicker response than e-mail, drop me a message on Matrix:</p>
+                <div class="email-box">
+                    <a href="https://matrix.to/#/@kazutsanti:matrix.org" class="matrix-link">@kazutsanti:matrix.org</a>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            © 2026 Ensar Bozkurt
+        </footer>
+
+        <script>
+            let is12Hour = localStorage.getItem('timeFormat12h') === 'true';
+
+            function setTimeFormat(use12Hour) {
+                is12Hour = use12Hour;
+                localStorage.setItem('timeFormat12h', use12Hour);
+                document.getElementById('btn-12').classList.toggle('active', use12Hour);
+                document.getElementById('btn-24').classList.toggle('active', !use12Hour);
+                updateTime();
+            }
+
+            function copyEmail() {
+                navigator.clipboard.writeText('personal@nsrbzkrt.dev');
+                const btn = document.getElementById('copy-btn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => {
+                    btn.textContent = 'Copy';
+                }, 2000);
+            }
+
+            function updateTime() {
+                const now = new Date();
+                
+                const timeString = new Intl.DateTimeFormat(is12Hour ? 'en-US' : 'tr-TR', {
+                    timeZone: 'Europe/Istanbul',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: is12Hour
+                }).format(now);
+                document.getElementById('local-time').textContent = timeString;
+
+                const trTime = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }));
+                const day = trTime.getDay();
+                const hour = trTime.getHours();
+
+                const dot = document.getElementById('status-dot');
+                const topDot = document.getElementById('live-status-dot');
+                const statusText = document.getElementById('status-text');
+                const isWeekend = (day === 0 || day === 6);
+
+                let isBusy = false;
+                let currentStatus = 'Available';
+
+                if (isWeekend) {
+                    if (hour >= 0 && hour < 7) {
+                        isBusy = true;
+                        currentStatus = 'Busy, sleeping';
+                    }
+                } else {
+                    if (hour >= 23 || hour < 7) {
+                        isBusy = true;
+                        currentStatus = 'Busy, sleeping';
+                    } else if (hour >= 8 && hour < 17) {
+                        isBusy = true;
+                        currentStatus = 'Busy, at school (Available after 17:00)';
+                    }
+                }
+
+                dot.classList.toggle('busy', isBusy);
+                topDot.classList.toggle('busy', isBusy);
+                statusText.textContent = currentStatus;
+                topDot.title = currentStatus;
+            }
+
+            setTimeFormat(is12Hour);
+            setInterval(updateTime, 1000);
+        </script>
+
+    </body>
+</html>
