@@ -384,7 +384,7 @@ this site lol - check /projects for more :D`,
 Current Status:  <span class="${colorClass}">● ${s.text}</span>`;
                 },
 
-                socials: () => `  <span class="cmd-highlight">GitHub:</span>    <a class="term-link" href="https://github.com/nsrbzkrt" target="_blank">github.com/nsrbzkrt</a>
+                socials: () => `<span class="cmd-highlight">GitHub:</span>    <a class="term-link" href="https://github.com/nsrbzkrt" target="_blank">github.com/nsrbzkrt</a>
 <span class="cmd-highlight">Matrix:</span>    <a class="term-link" href="https://matrix.to/#/@kazutsanti:matrix.org" target="_blank">@kazutsanti:matrix.org</a>
 <span class="cmd-highlight">YouTube:</span>   <a class="term-link" href="https://www.youtube.com/@organiklinux" target="_blank">@organiklinux</a>
 <span class="cmd-highlight">Instagram:</span> <a class="term-link" href="https://instagram.com/kiyaksanti/" target="_blank">@kiyaksanti</a>
@@ -451,7 +451,7 @@ Current Status:  <span class="${colorClass}">● ${s.text}</span>`;
 
                 if (base === 'useradd') {
                     if (!arg) {
-                        appendOutput(`Usage: <span class="cmd-highlight">useradd [new_username]</span>`);
+                        appendOutput(`Usage: <span class="cmd-highlight">useradd [new@username]</span>`);
                     } else {
                         currentUser = escapeHtml(arg);
                         localStorage.setItem('termUser', currentUser);
