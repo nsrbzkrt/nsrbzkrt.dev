@@ -12,5 +12,5 @@ Source code for my personal portfolio website, showcasing my software developmen
 ## Local Setup
 
 ```
-git clone [https://github.com/](https://github.com/)<kullanici-adin>/nsrbzkrt.dev.git
+git clone [https://github.com/](https://github.com/)<nsrbzkrt>/nsrbzkrt.dev.git
 cd nsrbzkrt.dev
