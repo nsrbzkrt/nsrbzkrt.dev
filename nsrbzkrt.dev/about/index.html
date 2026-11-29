@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>About Me</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <style>
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+                font-family: 'Space Grotesk', sans-serif;
+            }
+            body {
+                background-color: #101010;
+                color: #e2e8f0;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                align-items: center;
+                padding: 20px;
+            }
+            .top-bar {
+                width: 100%;
+                max-width: 960px;
+                background-color: #1C1C1C;
+                border: 2px solid #2A2A2A;
+                border-radius: 20px;
+                padding: 16px 24px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .brand-wrapper {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            .logo {
+                font-size: 16px;
+                font-weight: 400;
+                color: #f1f5f9;
+                text-decoration: none;
+            }
+            .live-dot {
+                width: 9px;
+                height: 9px;
+                border-radius: 50%;
+                background-color: #00f677;
+                cursor: help;
+                transition: background-color 0.3s ease;
+            }
+            .live-dot.busy {
+                background-color: #f59e0b;
+            }
+            .nav-links {
+                display: flex;
+                gap: 20px;
+                list-style: none;
+            }
+            .nav-links a {
+                font-size: 14px;
+                color: #cfcfcf;
+                text-decoration: none;
+                transition: color 0.2s;
+            }
+            .nav-links a:hover {
+                color: #ffffff;
+            }
+            .container {
+                display: grid;
+                grid-template-columns: 300px 320px 300px;
+                gap: 20px;
+                max-width: 960px;
+                width: 100%;
+                margin: 20px 0;
+            }
+            .column-card {
+                background-color: #1C1C1C;
+                border: 2px solid #2A2A2A;
+                border-radius: 28px;
+                padding: 20px;
+                display: flex;
+                flex-direction: column;
+                position: relative;
+            }
+            .nerding-box {
+                background-color: #2A2A2A;
+                border: 2px solid #3A3A3A;
+                border-radius: 20px;
+                padding: 20px;
+            }
+            .nerding-title {
+                font-size: 15px;
+                font-weight: 700;
+                color: #f1f5f9;
+                margin-bottom: 20px;
+                letter-spacing: 0.3px;
+            }
+            .nerding-list {
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+            .nerding-list li {
+                font-size: 14px;
+                color: #cfcfcf;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .info-icon {
+                position: relative;
+                font-size: 10px;
+                background: #3A3A3A;
+                color: #cbd5e1;
+                width: 15px;
+                height: 15px;
+                border-radius: 50%;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-style: normal;
+                cursor: help;
+                transition: background 0.2s, color 0.2s;
+            }
+            .info-icon:hover {
+                background: #4a4a4a;
+                color: #ffffff;
+            }
+            .info-icon::after {
+                content: attr(data-tooltip);
+                position: absolute;
+                bottom: 145%;
+                left: 50%;
+                transform: translateX(-50%) translateY(4px);
+                background-color: #141414;
+                color: #e2e8f0;
+                border: 1px solid #3A3A3A;
+                padding: 10px 12px;
+                border-radius: 12px;
+                font-size: 12px;
+                line-height: 1.45;
+                width: 220px;
+                white-space: normal;
+                text-align: left;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+                transition: opacity 0.2s ease, transform 0.2s ease;
+                z-index: 20;
+            }
+            .info-icon:hover::after {
+                opacity: 1;
+                visibility: visible;
+                transform: translateX(-50%) translateY(0);
+            }
+            .profile-section {
+                align-items: center;
+                text-align: center;
+                padding-top: 20px;
+                padding-bottom: 15px;
+            }
+            .avatar-container {
+                position: relative;
+                width: 110px;
+                height: 110px;
+                margin: 0 auto 20px auto;
+            }
+            .avatar {
+                width: 100%;
+                height: 100%;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 2px solid #2A2A2A;
+            }
+            .status-dot {
+                position: absolute;
+                bottom: 5px;
+                right: 5px;
+                width: 22px;
+                height: 22px;
+                background-color: #00f677;
+                border: 3px solid #2A2A2A;
+                border-radius: 50%;
+                cursor: help;
+                transition: background-color 0.3s ease;
+            }
+            .status-dot.busy {
+                background-color: #f59e0b;
+            }
+            .profile-name {
+                font-size: 22px;
+                font-weight: 600;
+                color: #f1f5f9;
+                margin-bottom: 24px;
+                letter-spacing: 0.5px;
+            }
+            .bio-box {
+                background-color: #2a2a2a;
+                border: 2px solid #3A3A3A;
+                border-radius: 20px;
+                padding: 20px;
+                text-align: left;
+                width: 100%;
+            }
+            .bio-box p {
+                font-size: 14px;
+                color: #cfcfcf;
+                line-height: 1.5;
+            }
+            .links-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+                padding: 0 4px;
+            }
+            .links-title {
+                font-size: 18px;
+                font-weight: 600;
+                color: #f1f5f9;
+                letter-spacing: 0.3px;
+            }
+            .globe-icon {
+                width: 22px;
+                height: 22px;
+                color: #f1f5f9;
+                opacity: 0.8;
+            }
+            .links-list {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+            .link-item {
+                background-color: #2a2a2a;
+                border: 2px solid #3a3a3a;
+                border-radius: 16px;
+                padding: 12px 16px;
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                text-decoration: none;
+                color: #cfcfcf;
+                transition: background 0.3s, border-color 0.3s;
+            }
+            .link-item:hover {
+                background-color: #3A3A3A;
+                border-color: #4a4a4a;
+            }
+            .link-item img {
+                width: 22px;
+                height: 22px;
+                object-fit: contain;
+            }
+            .link-text {
+                font-size: 15px;
+                font-weight: 500;
+            }
+            .empty-link-item {
+                background-color: #1a1a1a;
+                border: 1px solid #3A3A3A;
+                border-radius: 16px;
+                height: 50px;
+                opacity: 0.4;
+            }
+            .footer {
+                font-size: 12px;
+                color: #555555;
+            }
+            @media (max-width: 900px) {
+                .container {
+                    grid-template-columns: 1fr;
+                    max-width: 400px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+
+        <header class="top-bar">
+            <div class="brand-wrapper">
+                <a href="https://nsrbzkrt.dev" class="logo">nsrbzkrt</a>
+                <span class="live-dot sync-status" title="Checking status..."></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="https://github.com/nsrbzkrt" target="_blank">GitHub</a></li>
+                <li><a href="https://nsrbzkrt.dev/projects">Projects</a></li>
+                <li><a href="https://nsrbzkrt.dev/about"><b style="color: #fff;">About</b></a></li>
+                <li><a href="https://nsrbzkrt.dev/contact">Contact</a></li>
+            </ul>
+        </header>
+
+        <div class="container">
+            <!-- 1. Profil Kartı -->
+            <div class="column-card profile-section">
+                <div class="avatar-container">
+                    <img src="assets/profile.jpg" alt="Ensar" class="avatar">
+                    <div class="status-dot sync-status" title="Checking status..."></div>
+                </div>
+                <div class="profile-name">Hi, I'm <br> Ensar Bozkurt</div>
+                <div class="bio-box">
+                    <p>Linux nerd, based in Turkiye.<br><br>
+                    Cyber security student, digital illustrator, tree hugger and a developer?<br><br>
+                    I'm still learning.</p>
+                </div>
+            </div>
+
+            <!-- 2. Nerding Box -->
+            <div class="column-card">
+                <div class="nerding-box">
+                    <div class="nerding-title">Currently nerding on:</div>
+                    <ul class="nerding-list">
+                        <li>• Aware 3 <i class="info-icon" data-tooltip="A custom music player ive been working on for a long while. It'll be free, open source and both on Arch and Android very soon...">i</i></li>
+                        <li>• Gombish Shell <i class="info-icon" data-tooltip="A custom made Shell / DE for Arch Linux that im still working on, made with quickshell. Needs some time.">i</i></li>
+                        <li>• This whole website</li>
+                        <li>• Quickshell</li>
+                        <li>• Local Hosting</li>
+                    </ul>
+
+                    <br><br><br>
+
+                    <div class="nerding-title">Currently learning:</div>
+                    <ul class="nerding-list">
+                        <li>• Quickshell</li>
+                        <li>• Html 5</li>
+                        <li>• Website managing</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 3. Links -->
+            <div class="column-card">
+                <div class="links-header">
+                    <span class="links-title">My Links</span>
+                    <svg class="globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                </div>
+                <div class="links-list">
+                    <a href="https://instagram.com/kazutsanti/" class="link-item">
+                        <img src="assets/instagram.png" alt="Instagram">
+                        <span class="link-text">Insta</span>
+                    </a>
+                    <a href="https://github.com/nsrbzkrt" class="link-item">
+                        <img src="assets/github.png" alt="GitHub">
+                        <span class="link-text">GitHub</span>
+                    </a>
+                    <a href="https://matrix.to/#/@kazutsanti:matrix.org" class="link-item">
+                        <img src="assets/element.png" alt="Matrix">
+                        <span class="link-text">Matrix</span>
+                    </a>
+                    <a href="mailto:personal@nsrbzkrt.dev" class="link-item">
+                        <img src="assets/email.png" alt="E-Mail">
+                        <span class="link-text">E-Mail</span>
+                    </a>
+                    <a href="https://www.youtube.com/@organiklinux" class="link-item">
+                        <img src="assets/youtube.png" alt="YouTube">
+                        <span class="link-text">YouTube</span>
+                    </a>
+                    <div class="empty-link-item"></div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            © 2026 Ensar Bozkurt
+        </footer>
+
+        <script>
+            function syncStatus() {
+                const now = new Date();
+                const trTime = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }));
+                const day = trTime.getDay();
+                const hour = trTime.getHours();
+                const isWeekend = (day === 0 || day === 6);
+
+                const dots = document.querySelectorAll('.sync-status');
+                let isBusy = false;
+                let statusText = 'Available';
+
+                if (isWeekend) {
+                    if (hour >= 0 && hour < 7) {
+                        isBusy = true;
+                        statusText = 'Busy, sleeping';
+                    }
+                } else {
+                    if (hour >= 23 || hour < 7) {
+                        isBusy = true;
+                        statusText = 'Busy, sleeping';
+                    } else if (hour >= 8 && hour < 17) {
+                        isBusy = true;
+                        statusText = 'Busy, at school (Available after 17:00)';
+                    }
+                }
+
+                dots.forEach(dot => {
+                    if (isBusy) {
+                        dot.classList.add('busy');
+                    } else {
+                        dot.classList.remove('busy');
+                    }
+                    dot.title = statusText;
+                });
+            }
+
+            syncStatus();
+            setInterval(syncStatus, 60000);
+        </script>
+
+    </body>
+</html>
