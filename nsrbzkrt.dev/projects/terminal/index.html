@@ -278,7 +278,6 @@
             }
 
             function getRandomUptime() {
-                // 1 dakika ile 60 dakika arası rastgele saniye
                 const mins = Math.floor(Math.random() * 59) + 1;
                 const secs = Math.floor(Math.random() * 59);
                 return `${mins}m ${secs}s active`;
@@ -331,20 +330,20 @@
 
             const commands = {
                 help: () => `Available commands:
-<span class="cmd-highlight">whoami</span>        - Extended profile & background info about Ensar
-<span class="cmd-highlight">fetch</span>         - System info, browser detection & live uptime
-<span class="cmd-highlight">projects</span>      - Detailed overview of active open-source projects
-<span class="cmd-highlight">status</span>        - Check live availability in Turkey (TR / UTC+3)
-<span class="cmd-highlight">socials</span>       - Direct links & communication channels
-<span class="cmd-highlight">useradd [name]</span>- Change your shell username on the fly
-<span class="cmd-highlight">date</span>          - Display current system date & time
-<span class="cmd-highlight">echo [text]</span>   - Print text back to the terminal
-<span class="cmd-highlight">matrix</span>        - Enter the matrix for a brief second
-<span class="cmd-highlight">quote</span>         - Print a random developer/hacker thought
-<span class="cmd-highlight">sudo [cmd]</span>    - Execute command with superuser privileges
-<span class="cmd-highlight">goto [page]</span>   - Navigate to: home, about, contact, github
-<span class="cmd-highlight">clear</span>         - Clear terminal output
-<span class="cmd-highlight">info</span>          - About this terminal project & authorship`,
+<span class="cmd-highlight">whoami</span>           - Extended profile & background info
+<span class="cmd-highlight">fetch</span>            - System info, browser detection & uptime
+<span class="cmd-highlight">projects</span>         - Detailed overview of active projects
+<span class="cmd-highlight">status</span>           - Check live availability in Turkey (TR / UTC+3)
+<span class="cmd-highlight">socials</span>          - Direct links & communication channels
+<span class="cmd-highlight">useradd [name]</span>   - Change your shell username on the fly
+<span class="cmd-highlight">date</span>             - Display current system date & time
+<span class="cmd-highlight">echo [text]</span>      - Print text back to the terminal
+<span class="cmd-highlight">matrix</span>           - Enter the matrix for a brief second
+<span class="cmd-highlight">quote</span>            - Print a random developer/hacker thought
+<span class="cmd-highlight">sudo [cmd]</span>       - Execute command with superuser privileges
+<span class="cmd-highlight">goto [page]</span>      - Navigate to: home, about, contact, github
+<span class="cmd-highlight">clear</span>            - Clear terminal output
+<span class="cmd-highlight">info</span>             - About this terminal project & authorship`,
 
                 h: () => commands.help(),
 
@@ -365,16 +364,18 @@ Note from him: i love hugging trees`,
 
                 projects: () => `A Mix of the stuff i work on:
 - - - - - - - - - - - - - - -
-1. Aware 3
+1. Aware 3 (ok i give up, discontinued)
 A minimalist, custom-built music player designed for Arch Linux and Android.
-Features lightweight audio extraction via yt-dlp (i love u) and clean dark
-UI aesthetics. Open source and coming soon on Github.
+Features lightweight audio extraction via yt-dlp.
 
-2. Gombish Shell
+2. Qs-drawer
+An app launcher made with quickshell (+py3). Available on my github to install.
+
+3. Gombish Shell
 A custom-made Desktop Environment shell for Arch Linux built from scratch
 using QML and Quickshell on Wayland. Designed for fun and to be clean.
 
-3. nsrbzkrt.dev
+2. nsrbzkrt.dev
 this site lol - check /projects for more :D`,
 
                 status: () => {
@@ -398,6 +399,7 @@ Current Status:  <span class="${colorClass}">● ${s.text}</span>`;
                     const quotes = [
                         "\"If it works, don't touch it.\" — Ancient Linux Proverb",
                         "\"Simplicity is the ultimate sophistication.\" — Leonardo da Vinci",
+                        "\"Hug trees while they still exist.\" — Gombik",
                         "\"There are 10 types of people in the world: those who understand binary, and those who don't.\"",
                         "\"It's not a bug, it's an undocumented feature.\""
                     ];
@@ -405,12 +407,12 @@ Current Status:  <span class="${colorClass}">● ${s.text}</span>`;
                 },
 
                 about: () => {
-                    setTimeout(() => { window.location.href = 'https://about.nsrbzkrt.dev'; }, 500);
+                    setTimeout(() => { window.location.href = 'https://nsrbzkrt.dev/about'; }, 500);
                     return `Redirecting to about page...`;
                 },
 
                 contact: () => {
-                    setTimeout(() => { window.location.href = 'https://contact.nsrbzkrt.dev'; }, 500);
+                    setTimeout(() => { window.location.href = 'https://nsrbzkrt.dev/contact'; }, 500);
                     return `Redirecting to contact page...`;
                 },
 
@@ -478,9 +480,10 @@ Current Status:  <span class="${colorClass}">● ${s.text}</span>`;
                 if (base === 'goto') {
                     const routes = {
                         home: 'https://nsrbzkrt.dev',
-                        about: 'https://about.nsrbzkrt.dev',
-                        contact: 'https://contact.nsrbzkrt.dev',
-                        github: 'https://github.com/nsrbzkrt'
+                        github: 'https://github.com/nsrbzkrt',
+                        projects: 'https://nsrbzkrt.dev/projects',
+                        about: 'https://nsrbzkrt.dev/about',
+                        contact: 'https://nsrbzkrt.dev/contact',
                     };
                     if (routes[argLower]) {
                         appendOutput(`Redirecting to ${argLower}...`);
