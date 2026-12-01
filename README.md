@@ -8,6 +8,7 @@ Source code for my personal portfolio website, showcasing my software developmen
 - **Projects** — Web and software projects `/projects`
 - **About** — Background, tools, and interests `/about`
 - **Contact** — Social handles and links `/contact`
+- **Tools** — Just some basic quick tools `/tools`
 
 ## Local Setup, if you want to... for some reason.
 
