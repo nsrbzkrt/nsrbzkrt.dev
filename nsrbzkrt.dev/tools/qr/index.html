@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Qr Generator</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+        <style>
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+                font-family: 'Space Grotesk', sans-serif;
+            }
+            body {
+                background-color: #101010;
+                color: #e2e8f0;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                align-items: center;
+                padding: 20px;
+            }
+            .top-bar {
+                width: 100%;
+                max-width: 960px;
+                background-color: #1C1C1C;
+                border: 2px solid #2A2A2A;
+                border-radius: 20px;
+                padding: 16px 24px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .brand-wrapper {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            .logo {
+                font-size: 16px;
+                font-weight: 400;
+                color: #f1f5f9;
+                text-decoration: none;
+            }
+            .live-dot {
+                width: 9px;
+                height: 9px;
+                border-radius: 50%;
+                background-color: #00f677;
+            }
+            .nav-links {
+                display: flex;
+                gap: 20px;
+                list-style: none;
+            }
+            .nav-links a {
+                font-size: 14px;
+                color: #cfcfcf;
+                text-decoration: none;
+                transition: color 0.2s;
+            }
+            .nav-links a:hover {
+                color: #ffffff;
+            }
+            .main-content {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex: 1;
+                width: 100%;
+                max-width: 960px;
+            }
+            .qr-container {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                max-width: 460px; /* Daha kompakt bir genişlik */
+                background-color: #1C1C1C;
+                border: 2px solid #2A2A2A;
+                border-radius: 35px;
+                padding: 30px 25px; /* Dikey boşluklar azaltıldı */
+                margin: auto;
+            }
+            .input-wrapper {
+                position: relative;
+                width: 100%;
+            }
+            .input-wrapper input {
+                width: 100%;
+                background-color: #101010;
+                border: 2px solid #2A2A2A;
+                border-radius: 20px;
+                padding: 12px 100px 12px 16px; /* Yükseklik hafifçe düşürüldü */
+                color: #e2e8f0;
+                font-size: 14px;
+                outline: none;
+                transition: border-color 0.2s ease;
+            }
+            .input-wrapper input:focus {
+                border-color: #555555;
+            }
+            .generate-btn {
+                position: absolute;
+                right: 5px;
+                top: 5px;
+                bottom: 5px;
+                padding: 0 16px;
+                background-color: #2A2A2A;
+                border: 1px solid #3A3A3A;
+                border-radius: 15px;
+                color: #ffffff;
+                font-size: 13px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            }
+            .generate-btn:hover {
+                background-color: #3A3A3A;
+            }
+            
+            .result-area {
+                display: none;
+                width: 100%;
+                justify-content: flex-start;
+                align-items: flex-end;
+                gap: 15px; /* Boşluk biraz daraltıldı */
+                margin-top: 25px;
+            }
+            #qr-output {
+                background-color: #ffffff;
+                padding: 10px;
+                border-radius: 15px;
+                display: flex;
+            }
+            #qr-output canvas, #qr-output img {
+                display: block;
+            }
+            .action-buttons {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                align-items: stretch;
+            }
+            .action-btn {
+                background-color: #2A2A2A;
+                border: 2px solid #3A3A3A;
+                border-radius: 15px;
+                padding: 10px 14px;
+                color: #ffffff;
+                font-size: 13px;
+                font-weight: 500;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: flex-start;
+                gap: 8px;
+                text-decoration: none;
+                transition: all 0.2s ease;
+            }
+            .action-btn:hover {
+                background-color: #3A3A3A;
+                border-color: #555555;
+            }
+            .action-btn svg {
+                width: 16px;
+                height: 16px;
+                stroke: currentColor;
+                stroke-width: 2;
+                fill: none;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+            .footer {
+                font-size: 12px;
+                color: #555555;
+                margin-top: auto;
+            }
+            @media (max-width: 768px) {
+                .nav-links {
+                    display: none;
+                }
+                .result-area {
+                    flex-direction: column;
+                    align-items: center;
+                }
+                .action-buttons {
+                    width: 100%;
+                    max-width: 200px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+
+        <header class="top-bar">
+            <div class="brand-wrapper">
+                <a href="https://nsrbzkrt.dev" class="logo"><b style="color: #ffffff;">N</b>srbzkrt</a>
+                <span class="live-dot"></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="https://github.com/nsrbzkrt">GitHub</a></li>
+                <li><a href="https://nsrbzkrt.dev/projects">Projects</a></li>
+                <li><a href="https://nsrbzkrt.dev/about">About</a></li>
+                <li><a href="https://nsrbzkrt.dev/contact">Contact</a></li>
+            </ul>
+        </header>
+
+        <main class="main-content">
+            <div class="qr-container">
+                <div class="input-wrapper">
+                    <input type="text" id="qr-input" placeholder="Enter URL or text...">
+                    <button class="generate-btn" onclick="generateQR()">Generate</button>
+                </div>
+                
+                <div class="result-area" id="result-area">
+                    <div id="qr-output"></div>
+                    <div class="action-buttons">
+                        <button class="action-btn" id="copy-btn" onclick="copyQR()">
+                            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            Copy
+                        </button>
+                        <button class="action-btn" id="download-btn" onclick="downloadQR()">
+                            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            Download
+                        </button>
+                        <a href="https://nsrbzkrt.dev/tools" class="action-btn">
+                            <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                            Back to Tools
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            nsrbzkrt.dev
+        </footer>
+
+        <script>
+            let qrCodeInstance = null;
+
+            function generateQR() {
+                const input = document.getElementById("qr-input").value;
+                const resultArea = document.getElementById("result-area");
+                const outputDiv = document.getElementById("qr-output");
+
+                if (input.trim() === "") {
+                    alert("Please enter some text or a URL.");
+                    return;
+                }
+
+                outputDiv.innerHTML = "";
+                resultArea.style.display = "flex";
+
+                qrCodeInstance = new QRCode(outputDiv, {
+                    text: input,
+                    width: 180,
+                    height: 180,
+                    colorDark: "#101010",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            }
+
+            function downloadQR() {
+                const canvas = document.querySelector("#qr-output canvas");
+                if (canvas) {
+                    const link = document.createElement("a");
+                    link.download = "qrcode.png";
+                    link.href = canvas.toDataURL("image/png");
+                    link.click();
+                }
+            }
+
+            async function copyQR() {
+                const canvas = document.querySelector("#qr-output canvas");
+                if (canvas) {
+                    canvas.toBlob(async (blob) => {
+                        try {
+                            const item = new ClipboardItem({ "image/png": blob });
+                            await navigator.clipboard.write([item]);
+                        } catch (err) {
+                            console.error("Failed to copy image: ", err);
+                            alert("Failed to copy image. Your browser might not support this.");
+                        }
+                    });
+                }
+            }
+
+            document.getElementById("qr-input").addEventListener("keypress", function(event) {
+                if (event.key === "Enter") {
+                    generateQR();
+                }
+            });
+        </script>
+
+    </body>
+</html>

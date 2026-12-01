@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Tools</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+        <style>
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+                font-family: 'Space Grotesk', sans-serif;
+            }
+            body {
+                background-color: #101010;
+                color: #e2e8f0;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                align-items: center;
+                padding: 20px;
+            }
+            .top-bar {
+                width: 100%;
+                max-width: 960px;
+                background-color: #1C1C1C;
+                border: 2px solid #2A2A2A;
+                border-radius: 20px;
+                padding: 16px 24px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .brand-wrapper {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            .logo {
+                font-size: 16px;
+                font-weight: 400;
+                color: #f1f5f9;
+                text-decoration: none;
+            }
+            .live-dot {
+                width: 9px;
+                height: 9px;
+                border-radius: 50%;
+                background-color: #00f677;
+                cursor: help;
+            }
+            .nav-links {
+                display: flex;
+                gap: 20px;
+                list-style: none;
+            }
+            .nav-links a {
+                font-size: 14px;
+                color: #cfcfcf;
+                text-decoration: none;
+                transition: color 0.2s;
+            }
+            .nav-links a:hover {
+                color: #ffffff;
+            }
+            .main-content {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex: 1;
+                width: 100%;
+                max-width: 960px;
+                margin-top: 20px;
+            }
+
+            #login-screen {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                max-width: 400px;
+                background-color: #1C1C1C;
+                border: 2px solid #2A2A2A;
+                border-radius: 20px;
+                padding: 40px 30px;
+                text-align: center;
+                margin-bottom: 10vh;
+            }
+            #login-screen h2 {
+                font-size: 24px;
+                font-weight: 700;
+                margin-bottom: 20px;
+                color: #f1f5f9;
+            }
+            .input-group {
+                width: 100%;
+                margin-bottom: 15px;
+            }
+            .input-group input {
+                width: 100%;
+                background-color: #101010;
+                border: 2px solid #2A2A2A;
+                border-radius: 20px;
+                padding: 12px 16px;
+                color: #e2e8f0;
+                font-size: 14px;
+                outline: none;
+                transition: border-color 0.2s ease;
+            }
+            .input-group input:focus {
+                border-color: #555555;
+            }
+            .login-btn {
+                width: 100%;
+                background-color: #2A2A2A;
+                border: 2px solid #3A3A3A;
+                border-radius: 20px;
+                padding: 12px;
+                color: #ffffff;
+                font-size: 15px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                margin-top: 5px;
+            }
+            .login-btn:hover {
+                background-color: #3A3A3A;
+                border-color: #555555;
+            }
+            .hint-text {
+                font-size: 11px;
+                font-weight: 300;
+                color: #666666;
+                margin-top: 15px;
+            }
+            .error-msg {
+                color: #f87171;
+                font-size: 13px;
+                margin-top: 10px;
+                display: none;
+            }
+
+            #dashboard-screen {
+                display: none;
+                width: 100%;
+                margin-bottom: 10vh;
+            }
+            .dashboard-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+                width: 100%;
+            }
+            .dashboard-header h1 {
+                font-size: 28px;
+                font-weight: 700;
+                color: #f1f5f9;
+            }
+            .logout-btn {
+                background: none;
+                border: none;
+                color: #888888;
+                font-size: 14px;
+                cursor: pointer;
+                text-decoration: underline;
+            }
+            .logout-btn:hover {
+                color: #cfcfcf;
+            }
+
+            .bento-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+                width: 100%;
+            }
+            .bento-card {
+                background-color: #1C1C1C;
+                border: 2px solid #2A2A2A;
+                border-radius: 20px;
+                padding: 30px;
+                text-decoration: none;
+                color: #e2e8f0;
+                transition: all 0.2s ease;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                height: 160px;
+            }
+            .bento-card:hover {
+                background-color: #222222;
+                border-color: #3A3A3A;
+                transform: translateY(-2px);
+            }
+            .bento-card h3 {
+                font-size: 20px;
+                font-weight: 600;
+                color: #f1f5f9;
+                margin-bottom: 8px;
+            }
+            .bento-card p {
+                font-size: 14px;
+                color: #888888;
+                font-weight: 300;
+            }
+            .bento-card.coming-soon {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+            .bento-card.coming-soon:hover {
+                transform: none;
+                background-color: #1C1C1C;
+                border-color: #2A2A2A;
+            }
+
+            .loading-overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.5);
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+            }
+            .spinner-container {
+                background-color: #1C1C1C;
+                border: 2px solid #2A2A2A;
+                border-radius: 20px;
+                padding: 20px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            .spinner {
+                border: 3px solid rgba(255, 255, 255, 0.1);
+                border-top: 3px solid #ffffff;
+                border-radius: 50%;
+                width: 30px;
+                height: 30px;
+                animation: spin 0.5s linear infinite;
+            }
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+
+            @media (max-width: 768px) {
+                .bento-grid {
+                    grid-template-columns: 1fr;
+                }
+                .nav-links {
+                    display: none;
+                }
+            }
+
+            .footer {
+                font-size: 12px;
+                color: #555555;
+                margin-top: auto;
+            }
+        </style>
+    </head>
+    <body>
+
+        <header class="top-bar">
+            <div class="brand-wrapper">
+                <a href="https://nsrbzkrt.dev" class="logo"><b style="color: #ffffff;">Nsrbzkrt</b></a>
+                <span class="live-dot" title="Available"></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="https://github.com/nsrbzkrt">GitHub</a></li>
+                <li><a href="https://nsrbzkrt.dev/projects">Projects</a></li>
+                <li><a href="https://nsrbzkrt.dev/about">About</a></li>
+                <li><a href="https://nsrbzkrt.dev/contact">Contact</a></li>
+            </ul>
+        </header>
+
+        <main class="main-content">
+            <div id="login-screen">
+                <h2>Gombik Tools</h2>
+                <div class="input-group">
+                    <input type="text" id="username" placeholder="Username" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="Password">
+                </div>
+                <button class="login-btn" onclick="checkLogin()">Unlock</button>
+                <p class="hint-text">(tip: go to the terminal and find it)</p>
+                <p class="error-msg" id="error-msg">Invalid credentials.</p>
+            </div>
+
+            <div id="dashboard-screen">
+                <div class="dashboard-header">
+                    <h1>Tools Dashboard</h1>
+                    <button class="logout-btn" onclick="logout()">Log out</button>
+                </div>
+                <div class="bento-grid">
+                    <a href="https://nsrbzkrt.dev/tools/notes" class="bento-card">
+                        <h3>Notes</h3>
+                        <p>Quick, rich-text notes with live word & character count.</p>
+                    </a>
+
+                    <a href="https://nsrbzkrt.dev/tools/qr" class="bento-card">
+                        <h3>QR Generator</h3>
+                        <p>Create QR codes instantly from text or URLs.</p>
+                    </a>
+                    
+                    <div class="bento-card coming-soon">
+                        <h3>Unavailable</h3>
+                        <p>Under construction.</p>
+                    </div>
+                    
+                    <div class="bento-card coming-soon">
+                        <h3>Unavailable</h3>
+                        <p>Under construction.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div id="loading-overlay" class="loading-overlay">
+            <div class="spinner-container">
+                <div class="spinner"></div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            nsrbzkrt.dev
+        </footer>
+
+        <script>
+            // dont cheat, go to the terminal and find it
+            const VALID_USERNAME = "guest";
+            const VALID_PASSWORD = "1234";
+
+            window.onload = function() {
+                if (sessionStorage.getItem("tools_auth") === "true") {
+                    showDashboard();
+                }
+            };
+
+            function checkLogin() {
+                const user = document.getElementById("username").value;
+                const pass = document.getElementById("password").value;
+                const overlay = document.getElementById("loading-overlay");
+                const errorMsg = document.getElementById("error-msg");
+
+                overlay.style.display = "flex";
+
+                setTimeout(() => {
+                    overlay.style.display = "none";
+
+                    if (user === VALID_USERNAME && pass === VALID_PASSWORD) {
+                        sessionStorage.setItem("tools_auth", "true");
+                        showDashboard();
+                    } else {
+                        errorMsg.style.display = "block";
+                        setTimeout(() => {
+                            errorMsg.style.display = "none";
+                        }, 3000);
+                    }
+                }, 700);
+            }
+
+            function showDashboard() {
+                document.getElementById("login-screen").style.display = "none";
+                document.getElementById("dashboard-screen").style.display = "block";
+            }
+
+            function logout() {
+                sessionStorage.removeItem("tools_auth");
+                document.getElementById("login-screen").style.display = "flex";
+                document.getElementById("dashboard-screen").style.display = "none";
+                document.getElementById("username").value = "";
+                document.getElementById("password").value = "";
+            }
+
+            document.getElementById("password").addEventListener("keypress", function(event) {
+                if (event.key === "Enter") {
+                    checkLogin();
+                }
+            });
+        </script>
+
+    </body>
+</html>

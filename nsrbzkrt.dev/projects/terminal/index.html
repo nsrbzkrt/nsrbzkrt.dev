@@ -200,7 +200,7 @@
 
         <header class="top-bar">
             <div class="brand-wrapper">
-                <a href="https://nsrbzkrt.dev" class="logo">nsrbzkrt</a>
+                <a href="https://nsrbzkrt.dev" class="logo">Nsrbzkrt</a>
                 <span class="live-dot" id="live-status-dot" title="Checking status..."></span>
             </div>
             <ul class="nav-links">
@@ -343,11 +343,13 @@
 <span class="cmd-highlight">sudo [cmd]</span>       - Execute command with superuser privileges
 <span class="cmd-highlight">goto [page]</span>      - Navigate to: home, about, contact, github
 <span class="cmd-highlight">clear</span>            - Clear terminal output
-<span class="cmd-highlight">info</span>             - About this terminal project & authorship`,
+<span class="cmd-highlight">info</span>             - About this terminal project & authorship
+<span class="cmd-highlight">secret</span>           - ???`
+,
 
                 h: () => commands.help(),
 
-                whoami: () => `UID: Ensar (aka Organik / Kıyak!!)
+                whoami: () => `UID: Ensar (aka Organik / Gombik!!)
 - - - - - - - - - - - - - - - - - -
 Status: Cyber security student & self-taught developer based in Turkiye.
 Interests: Linux rice & customization, digital illustration, and hardware tinkering.
@@ -421,8 +423,18 @@ Current Status:  <span class="${colorClass}">● ${s.text}</span>`;
 - Idea, text contents, concepts & creative direction: Ensar Bozkurt
 - Architecture & implementation scripts: Gemini 4 Argon
 - Stack: HTML5, CSS3, Vanilla JavaScript (TUI Emulation)
-- Hosted on: Cloudflare Pages`
-            };
+- Hosted on: Cloudflare Pages`,
+
+                secret: () => `Guest code for /tools from me to the ones
+that have found it without cheating >:3
+- - - - - - - - - - - - - - - - - - - - - -
+<span class="cmd-highlight">Username is:</span> Guest
+<span class="cmd-highlight">Password is:</span> 1234
+- - - - - - - - - - - - - - - - - - - - - -
+Have you found out about this just now?
+go to 'nsrbzkrt.dev/tools' and use these there
+Have fun, hug trees!`
+                };
 
             function appendOutput(htmlContent) {
                 const div = document.createElement('div');
