@@ -52,6 +52,10 @@
                 border-radius: 50%;
                 background-color: #00f677;
                 cursor: help;
+                transition: background-color 0.3s ease;
+            }
+            .live-dot.busy {
+                background-color: #f59e0b;
             }
             .nav-links {
                 display: flex;
@@ -86,7 +90,7 @@
                 max-width: 400px;
                 background-color: #1C1C1C;
                 border: 2px solid #2A2A2A;
-                border-radius: 20px;
+                border-radius: 35px;
                 padding: 40px 30px;
                 text-align: center;
                 margin-bottom: 10vh;
@@ -265,7 +269,6 @@
             .footer {
                 font-size: 12px;
                 color: #555555;
-                margin-top: auto;
             }
         </style>
     </head>
@@ -273,8 +276,8 @@
 
         <header class="top-bar">
             <div class="brand-wrapper">
-                <a href="https://nsrbzkrt.dev" class="logo"><b style="color: #ffffff;">Nsrbzkrt</b></a>
-                <span class="live-dot" title="Available"></span>
+                <a href="https://nsrbzkrt.dev" class="logo"><b style="color: #ffffff;">Tools</b></a>
+                <span class="live-dot" id="live-status-dot" title="Checking status..."></span>
             </div>
             <ul class="nav-links">
                 <li><a href="https://github.com/nsrbzkrt">GitHub</a></li>
@@ -299,30 +302,54 @@
             </div>
 
             <div id="dashboard-screen">
+
+                <br><br><br><br>
+
                 <div class="dashboard-header">
                     <h1>Tools Dashboard</h1>
                     <button class="logout-btn" onclick="logout()">Log out</button>
                 </div>
                 <div class="bento-grid">
-                    <a href="https://nsrbzkrt.dev/tools/notes" class="bento-card">
-                        <h3>Notes</h3>
-                        <p>Quick, rich-text notes with live word & character count.</p>
+                    <a href="https://nsrbzkrt.dev/tools/syntax" class="bento-card">
+                        <h3>Syntax</h3>
+                        <p>Quick, rich-text notes with live word & character count</p>
                     </a>
 
                     <a href="https://nsrbzkrt.dev/tools/qr" class="bento-card">
                         <h3>QR Generator</h3>
-                        <p>Create QR codes instantly from text or URLs.</p>
+                        <p>Create QR codes instantly from text or URLs</p>
                     </a>
                     
-                    <div class="bento-card coming-soon">
-                        <h3>Unavailable</h3>
-                        <p>Under construction.</p>
-                    </div>
+                    <a href="https://nsrbzkrt.dev/tools/password" class="bento-card">
+                        <h3>Password</h3>
+                        <p>Random impossible password generator</p>
+                    </a>
+
+                    <a href="https://nsrbzkrt.dev/tools/base64" class="bento-card">
+                        <h3>Base64 Coder</h3>
+                        <p>Coder and decoder for Base64 for funsies</p>
+                    </a>
+
+                    <a href="https://nsrbzkrt.dev/tools/coinflip" class="bento-card">
+                        <h3>Coin Flipper</h3>
+                        <p>A trustworthy coin flipper, because why not</p>
+                    </a>
                     
-                    <div class="bento-card coming-soon">
-                        <h3>Unavailable</h3>
-                        <p>Under construction.</p>
-                    </div>
+                    <a href="https://nsrbzkrt.dev/tools/ttaa" class="bento-card">
+                        <h3>Text to Ascii Art</h3>
+                        <p>Converts plain text to ascii art (Experimental)</p>
+                    </a>
+
+                    <a href="https://nsrbzkrt.dev/tools/diceroll" class="bento-card">
+                        <h3>Diceroll Simulator</h3>
+                        <p>Basic, trustworthy dice rolling simulator</p>
+                    </a>
+
+                    <a href="https://nsrbzkrt.dev/tools/colorpicker" class="bento-card">
+                        <h3>Color Picker</h3>
+                        <p>It is literally as simple as that</p>
+                    </a>
+
                 </div>
             </div>
         </main>
@@ -341,6 +368,41 @@
             // dont cheat, go to the terminal and find it
             const VALID_USERNAME = "guest";
             const VALID_PASSWORD = "1234";
+
+            function syncStatus() {
+                const now = new Date();
+                const trTime = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }));
+                const day = trTime.getDay();
+                const hour = trTime.getHours();
+                const isWeekend = (day === 0 || day === 6);
+
+                const dot = document.getElementById('live-status-dot');
+                let isBusy = false;
+                let statusText = 'Available';
+
+                if (isWeekend) {
+                    if (hour >= 0 && hour < 7) {
+                        isBusy = true;
+                        statusText = 'Busy, sleeping';
+                    }
+                } else {
+                    if (hour >= 23 || hour < 7) {
+                        isBusy = true;
+                        statusText = 'Busy, sleeping';
+                    } else if (hour >= 8 && hour < 17) {
+                        isBusy = true;
+                        statusText = 'Busy, at school (Available after 17:00)';
+                    }
+                }
+
+                if (dot) {
+                    dot.classList.toggle('busy', isBusy);
+                    dot.title = statusText;
+                }
+            }
+
+            syncStatus();
+            setInterval(syncStatus, 60000);
 
             window.onload = function() {
                 if (sessionStorage.getItem("tools_auth") === "true") {
@@ -391,5 +453,6 @@
             });
         </script>
 
-    </body>
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e23bf3bfe89c4d26a6afcb76d22e5bdd","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
 </html>

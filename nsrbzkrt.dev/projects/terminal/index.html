@@ -3,6 +3,8 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/png" href="/assets/nlogobw.png" />
+        <link rel="shortcut icon" type="image/png" href="/assets/nlogobw.png" />
         <title>Terminal</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,10 +74,9 @@
                 color: #ffffff;
             }
 
-            /* Terminal Penceresi */
             .terminal-wrapper {
                 width: 100%;
-                max-width: 960px;
+                max-width: 850px;
                 margin: 20px 0;
                 display: flex;
                 flex-direction: column;
@@ -219,12 +220,12 @@
                         <span class="win-dot min"></span>
                         <span class="win-dot max"></span>
                     </div>
-                    <span class="terminal-title" id="term-path">guest@user: ~/projects/terminal</span>
+                    <span class="terminal-title" id="term-path">~/projects/terminal</span>
                     <span style="width: 45px;"></span>
                 </div>
                 <div class="terminal-body" id="terminal-body">
 
-                <div class="output-line" id="welcome-warning" style="color: #f59e0b;">⚠️ Note: Not optimized for phone or narrow interfaces.</div>
+                <div class="output-line" id="welcome-warning">⚠️ Note: Not optimized for narrow interfaces like phones :(</div>
         
         <div id="history"></div>
         <div class="input-line">

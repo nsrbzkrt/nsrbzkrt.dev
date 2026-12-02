@@ -3,6 +3,8 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/png" href="/assets/nlogobw.png" />
+        <link rel="shortcut icon" type="image/png" href="/assets/nlogobw.png" />
         <title>Qr Generator</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,24 +82,25 @@
                 flex-direction: column;
                 align-items: center;
                 justify-content: center;
-                width: 100%;
-                max-width: 460px; /* Daha kompakt bir genişlik */
+                width: fit-content; /* İçeriğe göre şekillenir */
+                max-width: 95vw;
                 background-color: #1C1C1C;
                 border: 2px solid #2A2A2A;
                 border-radius: 35px;
-                padding: 30px 25px; /* Dikey boşluklar azaltıldı */
+                padding: 25px; /* Daha kompakt bir görünüm */
                 margin: auto;
             }
             .input-wrapper {
                 position: relative;
-                width: 100%;
+                width: 370px; /* Sabit genişlik, QR ve butonlarla tam hizalanır */
+                max-width: 100%;
             }
             .input-wrapper input {
                 width: 100%;
                 background-color: #101010;
                 border: 2px solid #2A2A2A;
                 border-radius: 20px;
-                padding: 12px 100px 12px 16px; /* Yükseklik hafifçe düşürüldü */
+                padding: 12px 100px 12px 16px;
                 color: #e2e8f0;
                 font-size: 14px;
                 outline: none;
@@ -128,9 +131,9 @@
             .result-area {
                 display: none;
                 width: 100%;
-                justify-content: flex-start;
+                justify-content: space-between; /* Butonları en sağa yaslar */
                 align-items: flex-end;
-                gap: 15px; /* Boşluk biraz daraltıldı */
+                gap: 15px;
                 margin-top: 25px;
             }
             #qr-output {
@@ -192,7 +195,6 @@
                 }
                 .action-buttons {
                     width: 100%;
-                    max-width: 200px;
                 }
             }
         </style>
@@ -201,7 +203,7 @@
 
         <header class="top-bar">
             <div class="brand-wrapper">
-                <a href="https://nsrbzkrt.dev" class="logo"><b style="color: #ffffff;">N</b>srbzkrt</a>
+                <a href="https://nsrbzkrt.dev" class="logo"><b style="color: #ffffff;">Tools</b></a>
                 <span class="live-dot"></span>
             </div>
             <ul class="nav-links">
