@@ -54,6 +54,11 @@
                 height: 9px;
                 border-radius: 50%;
                 background-color: #00f677;
+                cursor: help;
+                transition: background-color 0.3s ease;
+            }
+            .live-dot.busy {
+                background-color: #f59e0b;
             }
             .nav-links {
                 display: flex;
@@ -204,7 +209,7 @@
         <header class="top-bar">
             <div class="brand-wrapper">
                 <a href="https://nsrbzkrt.dev" class="logo"><b style="color: #ffffff;">Tools</b></a>
-                <span class="live-dot"></span>
+                <span class="live-dot" id="live-status-dot" title="Checking status..."></span>
             </div>
             <ul class="nav-links">
                 <li><a href="https://github.com/nsrbzkrt">GitHub</a></li>
@@ -301,6 +306,45 @@
                     generateQR();
                 }
             });
+        </script>
+
+        <script>
+            function syncStatus() {
+                const now = new Date();
+                const trTime = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }));
+                const day = trTime.getDay();
+                const hour = trTime.getHours();
+                const isWeekend = (day === 0 || day === 6);
+
+                const dot = document.getElementById('live-status-dot');
+                let isBusy = false;
+                let statusText = 'Available';
+
+                if (isWeekend) {
+                    if (hour >= 0 && hour < 7) {
+                        isBusy = true;
+                        statusText = 'Busy, sleeping';
+                    }
+                } else {
+                    if (hour >= 23 || hour < 7) {
+                        isBusy = true;
+                        statusText = 'Busy, sleeping';
+                    } else if (hour >= 8 && hour < 17) {
+                        isBusy = true;
+                        statusText = 'Busy, at school (Available after 17:00)';
+                    }
+                }
+
+                if (isBusy) {
+                    dot.classList.add('busy');
+                } else {
+                    dot.classList.remove('busy');
+                }
+                dot.title = statusText;
+            }
+
+            syncStatus();
+            setInterval(syncStatus, 60000);
         </script>
 
     </body>
