@@ -3,8 +3,8 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="icon" type="image/png" href="/assets/nlogobw.png" />
-        <link rel="shortcut icon" type="image/png" href="/assets/nlogobw.png" />
+        <link rel="icon" type="image/png" href="/assets/nlogobw.png">
+        <link rel="shortcut icon" type="image/png" href="/assets/nlogobw.png">
         <title>Tools</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -150,7 +150,6 @@
                 margin-top: 10px;
                 display: none;
             }
-
             #dashboard-screen {
                 display: none;
                 width: 100%;
@@ -168,6 +167,12 @@
                 font-weight: 700;
                 color: #f1f5f9;
             }
+            .for-w3-validator {
+                position: absolute;
+                overflow: hidden;
+                clip: rect(0,0,0,0);
+                white-space: nowrap;
+            }
             .logout-btn {
                 background: none;
                 border: none;
@@ -179,7 +184,6 @@
             .logout-btn:hover {
                 color: #cfcfcf;
             }
-
             .bento-grid {
                 display: grid;
                 grid-template-columns: repeat(2, 1fr);
@@ -309,6 +313,7 @@
 
                 <div class="dashboard-header">
                     <h1>Tools Dashboard</h1>
+                    <h2 class="for-w3-validator">Available tools</h2>
                     <button class="logout-btn" onclick="logout()">Log out</button>
                 </div>
                 <div class="bento-grid">

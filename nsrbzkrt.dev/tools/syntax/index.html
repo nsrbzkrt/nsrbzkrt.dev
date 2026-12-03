@@ -3,8 +3,8 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="icon" type="image/png" href="/assets/nlogobw.png" />
-        <link rel="shortcut icon" type="image/png" href="/assets/nlogobw.png" />
+        <link rel="icon" type="image/png" href="/assets/nlogobw.png">
+        <link rel="shortcut icon" type="image/png" href="/assets/nlogobw.png">
         <title>Notes</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -182,7 +182,7 @@
                 overflow-y: auto;
             }
             .editor:empty:before {
-                content: attr(placeholder);
+                content: attr(data-placeholder);
                 color: #666666;
                 pointer-events: none;
                 display: block;
@@ -267,7 +267,7 @@
                     </a>
                 </div>
                 
-                <div id="editor" class="editor" contenteditable="true" placeholder="Start typing your notes here..."></div>
+                <div id="editor" class="editor" contenteditable="true" data-placeholder="Start typing your notes here..."></div>
                 
                 <div class="stats-bar">
                     <span id="char-count">0 Chars</span>
