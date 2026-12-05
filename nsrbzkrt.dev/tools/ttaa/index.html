@@ -32,15 +32,34 @@
                 background-color: #1C1C1C;
                 border: 2px solid #2A2A2A;
                 border-radius: 20px;
-                padding: 16px 24px;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .top-bar-main {
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
+                padding: 16px 24px;
+                width: 100%;
+                z-index: 2;
             }
-            .brand-wrapper {
+            .left-section {
                 display: flex;
                 align-items: center;
-                gap: 10px;
+                gap: 12px;
+            }
+            .live-dot {
+                width: 9px;
+                height: 9px;
+                border-radius: 50%;
+                background-color: #00f677;
+                cursor: help;
+                transition: background-color 0.3s ease;
+            }
+            .live-dot.busy {
+                background-color: #f59e0b;
             }
             .logo {
                 font-size: 16px;
@@ -48,11 +67,34 @@
                 color: #f1f5f9;
                 text-decoration: none;
             }
-            .live-dot {
-                width: 9px;
-                height: 9px;
-                border-radius: 50%;
-                background-color: #00f677;
+            .dropdown-toggle {
+                background: transparent;
+                border: none;
+                color: #888888;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 4px;
+                border-radius: 8px;
+                transition: all 0.3s ease;
+            }
+            .dropdown-toggle:hover {
+                color: #ffffff;
+                background-color: #2A2A2A;
+            }
+            .dropdown-toggle svg {
+                width: 16px;
+                height: 16px;
+                stroke: currentColor;
+                stroke-width: 2.5;
+                fill: none;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+                transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .top-bar.open .dropdown-toggle svg {
+                transform: rotate(180deg);
             }
             .nav-links {
                 display: flex;
@@ -66,6 +108,30 @@
                 transition: color 0.2s;
             }
             .nav-links a:hover {
+                color: #ffffff;
+            }
+            .dropdown-content {
+                max-height: 0;
+                opacity: 0;
+                padding: 0 24px;
+                display: flex;
+                align-items: center;
+                gap: 24px;
+                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .top-bar.open .dropdown-content {
+                max-height: 60px;
+                opacity: 1;
+                padding-bottom: 16px;
+            }
+            .dropdown-content a {
+                font-size: 15px;
+                color: #cfcfcf;
+                text-decoration: none;
+                transition: color 0.2s;
+                position: relative;
+            }
+            .dropdown-content a:hover {
                 color: #ffffff;
             }
             .main-content {
@@ -90,7 +156,6 @@
                 padding: 25px 30px;
                 margin: auto;
             }
-            
             .input-row {
                 display: flex;
                 gap: 12px;
@@ -115,7 +180,6 @@
             .input-wrapper input:focus {
                 border-color: #555555;
             }
-
             .generate-btn {
                 background-color: #2A2A2A;
                 border: 2px solid #3A3A3A;
@@ -131,7 +195,6 @@
                 background-color: #3A3A3A;
                 border-color: #555555;
             }
-
             .output-box {
                 width: 100%;
                 background-color: #101010;
@@ -151,7 +214,6 @@
                 line-height: 1.2;
                 margin: 0;
             }
-            
             .copy-btn {
                 position: absolute;
                 top: 12px;
@@ -183,7 +245,6 @@
                 stroke-linecap: round;
                 stroke-linejoin: round;
             }
-
             .button-group {
                 display: flex;
                 gap: 12px;
@@ -221,16 +282,20 @@
                 stroke-linecap: round;
                 stroke-linejoin: round;
             }
-
             .footer {
                 font-size: 12px;
                 color: #555555;
                 margin-top: auto;
             }
-
             @media (max-width: 768px) {
                 .nav-links {
                     display: none;
+                }
+                .top-bar.open .dropdown-content {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 15px;
+                    max-height: 200px;
                 }
                 .input-row {
                     flex-direction: column;
@@ -246,17 +311,28 @@
     </head>
     <body>
 
-        <header class="top-bar">
-            <div class="brand-wrapper">
-                <a href="https://nsrbzkrt.dev" class="logo"><b style="color: #ffffff;">Tools</b></a>
-                <span class="live-dot"></span>
+        <header class="top-bar" id="topBar">
+            <div class="top-bar-main">
+                <div class="left-section">
+                    <span class="live-dot sync-status" id="live-status-dot" title="Checking status..."></span>
+                    <a href="https://nsrbzkrt.dev" class="logo">Nsrbzkrt</a>
+                    <button class="dropdown-toggle" onclick="toggleDropdown()" aria-label="Toggle Menu">
+                        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                </div>
+                
+                <ul class="nav-links">
+                    <li><a href="https://github.com/nsrbzkrt">GitHub</a></li>
+                    <li><a href="https://nsrbzkrt.dev/about">About</a></li>
+                    <li><a href="https://nsrbzkrt.dev/contact">Contact</a></li>
+                </ul>
             </div>
-            <ul class="nav-links">
-                <li><a href="https://github.com/nsrbzkrt">GitHub</a></li>
-                <li><a href="https://nsrbzkrt.dev/projects">Projects</a></li>
-                <li><a href="https://nsrbzkrt.dev/about">About</a></li>
-                <li><a href="https://nsrbzkrt.dev/contact">Contact</a></li>
-            </ul>
+            
+            <div class="dropdown-content">
+                <a href="https://nsrbzkrt.dev/projects">Projects</a>
+                <a href="https://nsrbzkrt.dev/art">Art</a>
+                <a href="https://nsrbzkrt.dev/tools"><b style="color: #fff;">Tools</b></a>
+            </div>
         </header>
 
         <main class="main-content">
@@ -291,13 +367,17 @@
             nsrbzkrt.dev
         </footer>
 
-        <!-- figlet.js kütüphanesini jsDelivr üzerinden modern bir modül olarak yüklüyoruz -->
         <script type="module">
             import figlet from 'https://cdn.jsdelivr.net/npm/figlet@1.11.4/dist/figlet.mjs';
             window.figlet = figlet;
         </script>
 
         <script>
+            function toggleDropdown() {
+                const topBar = document.getElementById('topBar');
+                topBar.classList.toggle('open');
+            }
+
             const textInput = document.getElementById('text-input');
             const asciiOutput = document.getElementById('ascii-output');
 
@@ -309,13 +389,11 @@
                     return;
                 }
 
-                // Kütüphanenin yüklenip yüklenmediğini kontrol et
                 if (typeof window.figlet === 'undefined') {
                     asciiOutput.textContent = "Error: ASCII library could not be loaded. Please try again later.";
                     return;
                 }
 
-                // figlet.text fonksiyonunu çağır
                 window.figlet.text(text, {
                     font: 'Standard', 
                     horizontalLayout: 'default',
@@ -350,13 +428,50 @@
                 }
             }
 
-            // Enter'a basınca çalıştır
             textInput.addEventListener('keypress', function(e) {
                 if (e.key === 'Enter') {
                     generateAscii();
                 }
             });
-        </script>
 
+            function syncStatus() {
+                const now = new Date();
+                const trTime = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }));
+                const day = trTime.getDay();
+                const hour = trTime.getHours();
+                const isWeekend = (day === 0 || day === 6);
+
+                const dots = document.querySelectorAll('.sync-status');
+                let isBusy = false;
+                let statusText = 'Available';
+
+                if (isWeekend) {
+                    if (hour >= 0 && hour < 7) {
+                        isBusy = true;
+                        statusText = 'Busy, sleeping';
+                    }
+                } else {
+                    if (hour >= 23 || hour < 7) {
+                        isBusy = true;
+                        statusText = 'Busy, sleeping';
+                    } else if (hour >= 8 && hour < 17) {
+                        isBusy = true;
+                        statusText = 'Busy, at school (Available after 17:00)';
+                    }
+                }
+
+                dots.forEach(dot => {
+                    if (isBusy) {
+                        dot.classList.add('busy');
+                    } else {
+                        dot.classList.remove('busy');
+                    }
+                    dot.title = statusText;
+                });
+            }
+
+            syncStatus();
+            setInterval(syncStatus, 60000);
+        </script>
     </body>
 </html>

@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="icon" type="image/png" href="/assets/nlogobw.png">
         <link rel="shortcut icon" type="image/png" href="/assets/nlogobw.png">
-        <title>Tools</title>
+        <title>Quick Tools</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
@@ -32,21 +32,23 @@
                 background-color: #1C1C1C;
                 border: 2px solid #2A2A2A;
                 border-radius: 20px;
-                padding: 16px 24px;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .top-bar-main {
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
+                padding: 16px 24px;
+                width: 100%;
+                z-index: 2;
             }
-            .brand-wrapper {
+            .left-section {
                 display: flex;
                 align-items: center;
-                gap: 10px;
-            }
-            .logo {
-                font-size: 16px;
-                font-weight: 400;
-                color: #f1f5f9;
-                text-decoration: none;
+                gap: 12px;
             }
             .live-dot {
                 width: 9px;
@@ -58,6 +60,41 @@
             }
             .live-dot.busy {
                 background-color: #f59e0b;
+            }
+            .logo {
+                font-size: 16px;
+                font-weight: 400;
+                color: #f1f5f9;
+                text-decoration: none;
+            }
+            .dropdown-toggle {
+                background: transparent;
+                border: none;
+                color: #888888;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 4px;
+                border-radius: 8px;
+                transition: all 0.3s ease;
+            }
+            .dropdown-toggle:hover {
+                color: #ffffff;
+                background-color: #2A2A2A;
+            }
+            .dropdown-toggle svg {
+                width: 16px;
+                height: 16px;
+                stroke: currentColor;
+                stroke-width: 2.5;
+                fill: none;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+                transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .top-bar.open .dropdown-toggle svg {
+                transform: rotate(180deg);
             }
             .nav-links {
                 display: flex;
@@ -73,6 +110,30 @@
             .nav-links a:hover {
                 color: #ffffff;
             }
+            .dropdown-content {
+                max-height: 0;
+                opacity: 0;
+                padding: 0 24px;
+                display: flex;
+                align-items: center;
+                gap: 24px;
+                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .top-bar.open .dropdown-content {
+                max-height: 60px;
+                opacity: 1;
+                padding-bottom: 16px;
+            }
+            .dropdown-content a {
+                font-size: 15px;
+                color: #cfcfcf;
+                text-decoration: none;
+                transition: color 0.2s;
+                position: relative;
+            }
+            .dropdown-content a:hover {
+                color: #ffffff;
+            }
             .main-content {
                 display: flex;
                 justify-content: center;
@@ -82,7 +143,6 @@
                 max-width: 960px;
                 margin-top: 20px;
             }
-
             #login-screen {
                 display: flex;
                 flex-direction: column;
@@ -228,7 +288,6 @@
                 background-color: #1C1C1C;
                 border-color: #2A2A2A;
             }
-
             .loading-overlay {
                 display: none;
                 position: fixed;
@@ -262,7 +321,6 @@
                 0% { transform: rotate(0deg); }
                 100% { transform: rotate(360deg); }
             }
-
             @media (max-width: 768px) {
                 .bento-grid {
                     grid-template-columns: 1fr;
@@ -270,8 +328,13 @@
                 .nav-links {
                     display: none;
                 }
+                .top-bar.open .dropdown-content {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 15px;
+                    max-height: 200px;
+                }
             }
-
             .footer {
                 font-size: 12px;
                 color: #555555;
@@ -280,22 +343,33 @@
     </head>
     <body>
 
-        <header class="top-bar">
-            <div class="brand-wrapper">
-                <a href="https://nsrbzkrt.dev" class="logo"><b style="color: #ffffff;">Tools</b></a>
-                <span class="live-dot" id="live-status-dot" title="Checking status..."></span>
+        <header class="top-bar" id="topBar">
+            <div class="top-bar-main">
+                <div class="left-section">
+                    <span class="live-dot sync-status" id="live-status-dot" title="Checking status..."></span>
+                    <a href="https://nsrbzkrt.dev" class="logo">Nsrbzkrt</a>
+                    <button class="dropdown-toggle" onclick="toggleDropdown()" aria-label="Toggle Menu">
+                        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                </div>
+                
+                <ul class="nav-links">
+                    <li><a href="https://github.com/nsrbzkrt">GitHub</a></li>
+                    <li><a href="https://nsrbzkrt.dev/about">About</a></li>
+                    <li><a href="https://nsrbzkrt.dev/contact">Contact</a></li>
+                </ul>
             </div>
-            <ul class="nav-links">
-                <li><a href="https://github.com/nsrbzkrt">GitHub</a></li>
-                <li><a href="https://nsrbzkrt.dev/projects">Projects</a></li>
-                <li><a href="https://nsrbzkrt.dev/about">About</a></li>
-                <li><a href="https://nsrbzkrt.dev/contact">Contact</a></li>
-            </ul>
+            
+            <div class="dropdown-content">
+                <a href="https://nsrbzkrt.dev/projects">Projects</a>
+                <a href="https://nsrbzkrt.dev/art">Art</a>
+                <a href="https://nsrbzkrt.dev/tools"><b style="color: #fff;">Tools</b></a>
+            </div>
         </header>
 
         <main class="main-content">
             <div id="login-screen">
-                <h2>Gombik Tools</h2>
+                <h2>Quick Tools</h2>
                 <div class="input-group">
                     <input type="text" id="username" placeholder="Username" autocomplete="off">
                 </div>
@@ -308,9 +382,7 @@
             </div>
 
             <div id="dashboard-screen">
-
                 <br><br><br><br>
-
                 <div class="dashboard-header">
                     <h1>Tools Dashboard</h1>
                     <h2 class="for-w3-validator">Available tools</h2>
@@ -321,42 +393,34 @@
                         <h3>Syntax</h3>
                         <p>Quick, rich-text notes with live word & character count</p>
                     </a>
-
                     <a href="https://nsrbzkrt.dev/tools/qr" class="bento-card">
                         <h3>QR Generator</h3>
                         <p>Create QR codes instantly from text or URLs</p>
                     </a>
-                    
                     <a href="https://nsrbzkrt.dev/tools/password" class="bento-card">
                         <h3>Password</h3>
                         <p>Random impossible password generator</p>
                     </a>
-
                     <a href="https://nsrbzkrt.dev/tools/base64" class="bento-card">
                         <h3>Base64 Coder</h3>
                         <p>Coder and decoder for Base64 for funsies</p>
                     </a>
-
                     <a href="https://nsrbzkrt.dev/tools/coinflip" class="bento-card">
                         <h3>Coin Flipper</h3>
                         <p>A trustworthy coin flipper, because why not</p>
                     </a>
-                    
                     <a href="https://nsrbzkrt.dev/tools/ttaa" class="bento-card">
                         <h3>(Unavailable) Text to Ascii</h3>
                         <p>Converts plain text to ascii art (Experimental)</p>
                     </a>
-
                     <a href="https://nsrbzkrt.dev/tools/diceroll" class="bento-card">
                         <h3>Diceroll Simulator</h3>
                         <p>Basic, trustworthy dice rolling simulator</p>
                     </a>
-
                     <a href="https://nsrbzkrt.dev/tools/colorpicker" class="bento-card">
                         <h3>Color Picker</h3>
                         <p>It is literally as simple as that</p>
                     </a>
-
                 </div>
             </div>
         </main>
@@ -372,7 +436,11 @@
         </footer>
 
         <script>
-            // dont cheat, go to the terminal and find it
+            function toggleDropdown() {
+                const topBar = document.getElementById('topBar');
+                topBar.classList.toggle('open');
+            }
+
             const VALID_USERNAME = "guest";
             const VALID_PASSWORD = "1234";
 
@@ -383,7 +451,7 @@
                 const hour = trTime.getHours();
                 const isWeekend = (day === 0 || day === 6);
 
-                const dot = document.getElementById('live-status-dot');
+                const dots = document.querySelectorAll('.sync-status');
                 let isBusy = false;
                 let statusText = 'Available';
 
@@ -402,10 +470,14 @@
                     }
                 }
 
-                if (dot) {
-                    dot.classList.toggle('busy', isBusy);
+                dots.forEach(dot => {
+                    if (isBusy) {
+                        dot.classList.add('busy');
+                    } else {
+                        dot.classList.remove('busy');
+                    }
                     dot.title = statusText;
-                }
+                });
             }
 
             syncStatus();

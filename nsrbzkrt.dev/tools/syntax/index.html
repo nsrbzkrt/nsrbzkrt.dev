@@ -32,21 +32,23 @@
                 background-color: #1C1C1C;
                 border: 2px solid #2A2A2A;
                 border-radius: 20px;
-                padding: 16px 24px;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .top-bar-main {
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
+                padding: 16px 24px;
+                width: 100%;
+                z-index: 2;
             }
-            .brand-wrapper {
+            .left-section {
                 display: flex;
                 align-items: center;
-                gap: 10px;
-            }
-            .logo {
-                font-size: 16px;
-                font-weight: 400;
-                color: #f1f5f9;
-                text-decoration: none;
+                gap: 12px;
             }
             .live-dot {
                 width: 9px;
@@ -58,6 +60,41 @@
             }
             .live-dot.busy {
                 background-color: #f59e0b;
+            }
+            .logo {
+                font-size: 16px;
+                font-weight: 400;
+                color: #f1f5f9;
+                text-decoration: none;
+            }
+            .dropdown-toggle {
+                background: transparent;
+                border: none;
+                color: #888888;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 4px;
+                border-radius: 8px;
+                transition: all 0.3s ease;
+            }
+            .dropdown-toggle:hover {
+                color: #ffffff;
+                background-color: #2A2A2A;
+            }
+            .dropdown-toggle svg {
+                width: 16px;
+                height: 16px;
+                stroke: currentColor;
+                stroke-width: 2.5;
+                fill: none;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+                transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .top-bar.open .dropdown-toggle svg {
+                transform: rotate(180deg);
             }
             .nav-links {
                 display: flex;
@@ -71,6 +108,30 @@
                 transition: color 0.2s;
             }
             .nav-links a:hover {
+                color: #ffffff;
+            }
+            .dropdown-content {
+                max-height: 0;
+                opacity: 0;
+                padding: 0 24px;
+                display: flex;
+                align-items: center;
+                gap: 24px;
+                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .top-bar.open .dropdown-content {
+                max-height: 60px;
+                opacity: 1;
+                padding-bottom: 16px;
+            }
+            .dropdown-content a {
+                font-size: 15px;
+                color: #cfcfcf;
+                text-decoration: none;
+                transition: color 0.2s;
+                position: relative;
+            }
+            .dropdown-content a:hover {
                 color: #ffffff;
             }
             .main-content {
@@ -221,6 +282,12 @@
                 .nav-links {
                     display: none;
                 }
+                .top-bar.open .dropdown-content {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 15px;
+                    max-height: 200px;
+                }
                 .notes-container {
                     height: 70vh;
                 }
@@ -239,17 +306,28 @@
     </head>
     <body>
 
-        <header class="top-bar">
-            <div class="brand-wrapper">
-                <a href="https://nsrbzkrt.dev" class="logo"><b style="color: #ffffff;">Tools</b></a>
-                <span class="live-dot" id="live-status-dot" title="Checking status..."></span>
+        <header class="top-bar" id="topBar">
+            <div class="top-bar-main">
+                <div class="left-section">
+                    <span class="live-dot sync-status" id="live-status-dot" title="Checking status..."></span>
+                    <a href="https://nsrbzkrt.dev" class="logo">Nsrbzkrt</a>
+                    <button class="dropdown-toggle" onclick="toggleDropdown()" aria-label="Toggle Menu">
+                        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                </div>
+                
+                <ul class="nav-links">
+                    <li><a href="https://github.com/nsrbzkrt">GitHub</a></li>
+                    <li><a href="https://nsrbzkrt.dev/about">About</a></li>
+                    <li><a href="https://nsrbzkrt.dev/contact">Contact</a></li>
+                </ul>
             </div>
-            <ul class="nav-links">
-                <li><a href="https://github.com/nsrbzkrt">GitHub</a></li>
-                <li><a href="https://nsrbzkrt.dev/projects">Projects</a></li>
-                <li><a href="https://nsrbzkrt.dev/about">About</a></li>
-                <li><a href="https://nsrbzkrt.dev/contact">Contact</a></li>
-            </ul>
+            
+            <div class="dropdown-content">
+                <a href="https://nsrbzkrt.dev/projects">Projects</a>
+                <a href="https://nsrbzkrt.dev/art">Art</a>
+                <a href="https://nsrbzkrt.dev/tools"><b style="color: #fff;">Tools</b></a>
+            </div>
         </header>
 
         <main class="main-content">
@@ -282,6 +360,11 @@
         </footer>
 
         <script>
+            function toggleDropdown() {
+                const topBar = document.getElementById('topBar');
+                topBar.classList.toggle('open');
+            }
+
             const editor = document.getElementById('editor');
             const charCount = document.getElementById('char-count');
             const wordCount = document.getElementById('word-count');
@@ -336,9 +419,7 @@
                     document.execCommand('insertText', false, '    ');
                 }
             });
-        </script>
 
-        <script>
             function syncStatus() {
                 const now = new Date();
                 const trTime = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }));
@@ -346,7 +427,7 @@
                 const hour = trTime.getHours();
                 const isWeekend = (day === 0 || day === 6);
 
-                const dot = document.getElementById('live-status-dot');
+                const dots = document.querySelectorAll('.sync-status');
                 let isBusy = false;
                 let statusText = 'Available';
 
@@ -365,17 +446,18 @@
                     }
                 }
 
-                if (isBusy) {
-                    dot.classList.add('busy');
-                } else {
-                    dot.classList.remove('busy');
-                }
-                dot.title = statusText;
+                dots.forEach(dot => {
+                    if (isBusy) {
+                        dot.classList.add('busy');
+                    } else {
+                        dot.classList.remove('busy');
+                    }
+                    dot.title = statusText;
+                });
             }
 
             syncStatus();
             setInterval(syncStatus, 60000);
         </script>
-
     </body>
 </html>
