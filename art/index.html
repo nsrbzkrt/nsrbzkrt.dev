@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/png" href="/assets/nlogobw.png">
+        <link rel="shortcut icon" type="image/png" href="/assets/nlogobw.png">
+        <title>Art Gallery</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+        <style>
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+                font-family: 'Space Grotesk', sans-serif;
+            }
+            body {
+                background-color: #101010;
+                color: #e2e8f0;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                align-items: center;
+                padding: 20px;
+            }
+            .top-bar {
+                width: 100%;
+                max-width: 960px;
+                background-color: #1C1C1C;
+                border: 2px solid #2A2A2A;
+                border-radius: 20px;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .top-bar-main {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 16px 24px;
+                width: 100%;
+                z-index: 2;
+            }
+            .left-section {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+            .live-dot {
+                width: 9px;
+                height: 9px;
+                border-radius: 50%;
+                background-color: #00f677;
+                cursor: help;
+                transition: background-color 0.3s ease;
+            }
+            .live-dot.busy {
+                background-color: #f59e0b;
+            }
+            .logo {
+                font-size: 16px;
+                font-weight: 400;
+                color: #f1f5f9;
+                text-decoration: none;
+            }
+            .dropdown-toggle {
+                background: transparent;
+                border: none;
+                color: #888888;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 4px;
+                border-radius: 8px;
+                transition: all 0.3s ease;
+            }
+            .dropdown-toggle:hover {
+                color: #ffffff;
+                background-color: #2A2A2A;
+            }
+            .dropdown-toggle svg {
+                width: 16px;
+                height: 16px;
+                stroke: currentColor;
+                stroke-width: 2.5;
+                fill: none;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+                transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .top-bar.open .dropdown-toggle svg {
+                transform: rotate(180deg);
+            }
+            .nav-links {
+                display: flex;
+                gap: 20px;
+                list-style: none;
+            }
+            .nav-links a {
+                font-size: 14px;
+                color: #cfcfcf;
+                text-decoration: none;
+                transition: color 0.2s;
+            }
+            .nav-links a:hover {
+                color: #ffffff;
+            }
+            .dropdown-content {
+                max-height: 0;
+                opacity: 0;
+                padding: 0 24px;
+                display: flex;
+                align-items: center;
+                gap: 24px;
+                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .top-bar.open .dropdown-content {
+                max-height: 60px;
+                opacity: 1;
+                padding-bottom: 16px;
+            }
+            .dropdown-content a {
+                font-size: 15px;
+                color: #cfcfcf;
+                text-decoration: none;
+                transition: color 0.2s;
+                position: relative;
+            }
+            .dropdown-content a:hover {
+                color: #ffffff;
+            }
+            .main-content {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                flex: 1;
+                width: 100%;
+                max-width: 960px;
+                margin-top: 20px;
+                margin-bottom: 40px;
+                gap: 30px;
+            }
+            .art-item {
+                display: flex;
+                width: 100%;
+                background-color: #1C1C1C;
+                border: 2px solid #2A2A2A;
+                border-radius: 25px;
+                padding: 20px;
+                gap: 30px;
+                align-items: stretch;
+            }
+            .artbox {
+                flex: 1.2;
+                background-color: #101010;
+                border: 2px solid #2A2A2A;
+                border-radius: 25px;
+                padding: 0px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                position: relative;
+                overflow: hidden;
+            }
+            .image-container {
+                position: relative;
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .image-container img {
+                width: 100%;
+                height: auto;
+                display: block;
+                object-fit: cover;
+                transition: opacity 0.3s ease;
+            }
+            .image-container img.hidden {
+                display: none;
+            }
+            .zoom-lens {
+                position: absolute;
+                border-radius: 50%;
+                width: 200px;
+                height: 200px;
+                background-repeat: no-repeat;
+                box-shadow: 0 0 20px rgba(0,0,0,0.3), inset 0 0 10px rgba(0,0,0,0.3);
+                pointer-events: none;
+                display: none;
+                z-index: 10;
+            }
+            .image-container.zoomed .zoom-lens {
+                display: block;
+            }
+            .image-container.zoomed img {
+                cursor: none;
+            }
+            .zoom-btn {
+                position: absolute;
+                bottom: 10px;
+                right: 10px;
+                background-color: rgba(50, 50, 50, 0.3);
+                border: 0px;
+                border-radius: 50%;
+                width: 35px;
+                height: 35px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                z-index: 15;
+                transition: all 0.4s ease;
+                color: #fff;
+                backdrop-filter: blur(2px);
+            }
+            .zoom-btn:hover {
+                background-color: rgba(50, 50, 50, 0.6);
+                color: #ffffff;
+            }
+            .zoom-btn.active {
+                background-color: rgba(255, 255, 255, 0.8);
+                color: rgba(0, 0, 0, 0.8);
+            }
+            .zoom-btn svg {
+                width: 16px;
+                height: 16px;
+                stroke: currentColor;
+                stroke-width: 2;
+                fill: none;
+            }
+            .carousel-btn {
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                background-color: rgba(50, 50, 50, 0.3);
+                border: none;
+                color: #fff;
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                display: none;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                z-index: 12;
+                transition: all 0.4s ease;
+                backdrop-filter: blur(2px);
+            }
+            .carousel-btn:hover {
+                background-color: rgba(50, 50, 50, 0.6);
+                color: #ffffff;
+            }
+            .carousel-btn.prev {
+                left: 10px;
+            }
+            .carousel-btn.next {
+                right: 10px;
+            }
+            .carousel-btn svg {
+                width: 16px;
+                height: 16px;
+                stroke: currentColor;
+                stroke-width: 2.5;
+                fill: none;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+            .image-container.multi-image:not(.zoomed) .carousel-btn {
+                display: flex;
+            }
+            .carousel-counter {
+                position: absolute;
+                top: 12px;
+                right: 12px;
+                background-color: rgba(0, 0, 0, 0.2);
+                color: #fff;
+                padding: 4px 10px;
+                border-radius: 12px;
+                font-size: 12px;
+                font-weight: 500;
+                z-index: 12;
+                display: none;
+                backdrop-filter: blur(2px);
+                letter-spacing: 0.5px;
+            }
+            .image-container.multi-image:not(.zoomed) .carousel-counter {
+                display: block;
+            }
+            .artinfo {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                padding: 10px 10px 10px 0;
+            }
+            .artinfo h2 {
+                font-size: 24px;
+                font-weight: 700;
+                color: #f1f5f9;
+                margin-bottom: 15px;
+            }
+            .info-block {
+                margin-bottom: 15px;
+            }
+            .info-label {
+                font-size: 13px;
+                font-weight: 600;
+                color: #888888;
+                margin-bottom: 5px;
+                display: block;
+            }
+            .info-text {
+                font-weight: 300;
+                font-size: 15px;
+                color: #cfcfcf;
+                line-height: 1.6;
+            }
+            .artinfo-bottom {
+                margin-top: auto;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                border-top: 2px solid #2A2A2A;
+                padding-top: 20px;
+            }
+            .artinfo-bottom .info-text {
+                font-size: 14px;
+            }
+            .original-link {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                color: #ffffff;
+                text-decoration: none;
+                font-weight: 500;
+                transition: opacity 0.2s;
+            }
+            .original-link:hover {
+                opacity: 0.7;
+                text-decoration: underline;
+            }
+            .original-link svg {
+                width: 14px;
+                height: 14px;
+                stroke: currentColor;
+                stroke-width: 2;
+                fill: none;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+            .footer {
+                font-size: 12px;
+                color: #555555;
+                margin-top: auto;
+            }
+            @media (max-width: 768px) {
+                .nav-links {
+                    display: none;
+                }
+                .top-bar.open .dropdown-content {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 15px;
+                    max-height: 200px;
+                }
+                .art-item {
+                    flex-direction: column;
+                    padding: 15px;
+                    gap: 15px;
+                }
+                .artbox {
+                    padding: 10px;
+                }
+                .artinfo {
+                    padding: 10px;
+                }
+                .artinfo-bottom {
+                    padding-top: 15px;
+                }
+                .zoom-lens {
+                    width: 100px;
+                    height: 100px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+
+        <header class="top-bar" id="topBar">
+            <div class="top-bar-main">
+                <div class="left-section">
+                    <span class="live-dot sync-status" id="live-status-dot" title="Checking status..."></span>
+                    <a href="https://nsrbzkrt.dev" class="logo">Nsrbzkrt</a>
+                    <button class="dropdown-toggle" onclick="toggleDropdown()" aria-label="Toggle Menu">
+                        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                </div>
+                
+                <ul class="nav-links">
+                    <li><a href="https://github.com/nsrbzkrt">GitHub</a></li>
+                    <li><a href="https://nsrbzkrt.dev/about">About</a></li>
+                    <li><a href="https://nsrbzkrt.dev/contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="dropdown-content">
+                <a href="https://nsrbzkrt.dev/projects">Projects</a>
+                <a href="https://nsrbzkrt.dev/art"><b style="color: #fff;">Art</b></a>
+                <a href="https://nsrbzkrt.dev/tools">Tools</a>
+            </div>
+        </header>
+
+        <br><br><br>
+
+        <main class="main-content">
+            
+            <div class="art-item">
+                <div class="artbox">
+                    <div class="image-container multi-image" data-current-index="0">
+                        <img src="assets/aw1v1.png" alt="artwork 1" class="active-img">
+                        <img src="assets/aw1v2.png" alt="artwork 2" class="hidden">
+                        <div class="zoom-lens"></div>
+                        <button class="zoom-btn" onclick="toggleZoom(this)">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </button>
+                        <div class="carousel-counter">1 / 2</div>
+                        <button class="carousel-btn prev" onclick="changeSlide(this, -1)">
+                            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        </button>
+                        <button class="carousel-btn next" onclick="changeSlide(this, 1)">
+                            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
+                        <div class="carousel-dots">
+                            <div class="dot active"></div>
+                            <div class="dot"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="artinfo">
+                    <h2>First ever self portrait</h2>
+                    <div class="info-block">
+                        <span class="info-label"></span>
+                        <p class="info-text">was a gift from myself to myself, for my birthday</p>
+                    </div>
+                    <div class="artinfo-bottom">
+                        <div>
+                            <span class="info-label">Date and Time:</span>
+                            <p class="info-text">August 26, 2026  ⋅  1hr 49m</p>
+                        </div>
+                        <div>
+                            <span class="info-label">Original link:</span>
+                            <a href="https://www.instagram.com/p/DemXWu1DmLn" target="_blank" class="original-link">
+                                Posted on Instagram (Slide 1-3)
+                                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-item">
+                <div class="artbox">
+                    <div class="image-container">
+                        <img src="assets/aw2v1.png" alt="artwork" class="active-img">
+                        <div class="zoom-lens"></div>
+                        <button class="zoom-btn" onclick="toggleZoom(this)">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="artinfo">
+                    <h2>Untitled Creature</h2>
+                    <div class="info-block">
+                        <span class="info-label"></span>
+                        <p class="info-text">i dont know what this is</p>
+                    </div>
+                    <div class="artinfo-bottom">
+                        <div>
+                            <span class="info-label">Date and Time:</span>
+                            <p class="info-text">August 12, 2026 ⋅ 8m</p>
+                        </div>
+                        <div>
+                            <span class="info-label">Original link:</span>
+                            <a href="https://www.instagram.com/p/DemXWu1DmLn/?img_index=7" target="_blank" class="original-link">
+                                Posted on Instagram (Slide 7-9)
+                                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-item">
+                <div class="artbox">
+                    <div class="image-container">
+                        <img src="assets/aw3v1.png" alt="artwork" class="active-img">
+                        <div class="zoom-lens"></div>
+                        <button class="zoom-btn" onclick="toggleZoom(this)">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="artinfo">
+                    <h2>My oc Gombik and him again</h2>
+                    <div class="info-block">
+                        <span class="info-label"></span>
+                        <p class="info-text">my profile picture for a long while</p>
+                    </div>
+                    <div class="artinfo-bottom">
+                        <div>
+                            <span class="info-label">Date and Time:</span>
+                            <p class="info-text">Not sure exactly when ⋅ 1hr 59m</p>
+                        </div>
+                        <div>
+                            <span class="info-label">Original link:</span>
+                            <a href="https://www.instagram.com/stories/highlights/18340194796268516" target="_blank" class="original-link">
+                                Posted on Instagram Highlights (9th)
+                                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-item">
+                <div class="artbox">
+                    <div class="image-container">
+                        <img src="assets/aw4v1.png" alt="artwork" class="active-img">
+                        <div class="zoom-lens"></div>
+                        <button class="zoom-btn" onclick="toggleZoom(this)">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="artinfo">
+                    <h2>Ulvican</h2>
+                    <div class="info-block">
+                        <span class="info-label"></span>
+                        <p class="info-text">my best friends cat</p>
+                    </div>
+                    <div class="artinfo-bottom">
+                        <div>
+                            <span class="info-label">Date and Time:</span>
+                            <p class="info-text">September 1, 2026 ⋅ 1hr 17m</p>
+                        </div>
+                        <div>
+                            <span class="info-label">Original link:</span>
+                            <a href="https://www.instagram.com/p/DcvnCLWDPGY" target="_blank" class="original-link">
+                                Posted on Instagram
+                                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-item">
+                <div class="artbox">
+                    <div class="image-container">
+                        <img src="assets/aw5v1.png" alt="artwork" class="active-img">
+                        <div class="zoom-lens"></div>
+                        <button class="zoom-btn" onclick="toggleZoom(this)">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="artinfo">
+                    <h2>trodimriy.kra
+                    </h2>
+                    <div class="info-block">
+                        <span class="info-label"></span>
+                        <p class="info-text">i dont know when and why i did this one, like i literally dont remember anything about this artwork but it was on "recents" section of Krita (the app i use to draw on laptop) and it has my "24" signature on the artwork so its probably something that i drew. i dont know how to feel about this artwork... its not bad but is it even any good
+                        <br><br>Update: i found an instagram story of me barely showing this artwork
+                        </p>
+                    </div>
+                    <div class="artinfo-bottom">
+                        <div>
+                            <span class="info-label">Date and Time:</span>
+                            <p class="info-text">Unknown, 2026 ⋅ Unknown</p>
+                        </div>
+                        <div>
+                            <span class="info-label">Original link:</span>
+                            <a href="https://www.instagram.com/stories/highlights/18340194796268516" target="_blank" class="original-link">
+                                Posted on Instagram Highlights (41th)
+                                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-item">
+                <div class="artbox">
+                    <div class="image-container">
+                        <img src="assets/aw6v1.png" alt="artwork" class="active-img">
+                        <div class="zoom-lens"></div>
+                        <button class="zoom-btn" onclick="toggleZoom(this)">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="artinfo">
+                    <h2>Unnamed</h2>
+                    <div class="info-block">
+                        <span class="info-label"></span>
+                        <p class="info-text">that day when i saw a cloud up in the sky and stared it long enough to see it as a super muscular guy with a bathrobe on lol</p>
+                    </div>
+                    <div class="artinfo-bottom">
+                        <div>
+                            <span class="info-label">Date and Time:</span>
+                            <p class="info-text">Unknown, 2026 ⋅ 43m</p>
+                        </div>
+                        <div>
+                            <span class="info-label">Original link:</span>
+                                Never posted it on public
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-item">
+                <div class="artbox">
+                    <div class="image-container">
+                        <img src="assets/aw7v1.png" alt="artwork" class="active-img">
+                        <div class="zoom-lens"></div>
+                        <button class="zoom-btn" onclick="toggleZoom(this)">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="artinfo">
+                    <h2>Kıyak Wasabling</h2>
+                    <div class="info-block">
+                        <span class="info-label"></span>
+                        <p class="info-text">a fanart for @wasabiii_ladyy's oc "wasablings" on instagram. they even posted it on their story too :D</p>
+                    </div>
+                    <div class="artinfo-bottom">
+                        <div>
+                            <span class="info-label">Date and Time:</span>
+                            <p class="info-text">August 9, 2026 ⋅ 39m</p>
+                        </div>
+                        <div>
+                            <span class="info-label">Original link:</span>
+                            <a href="https://www.instagram.com/stories/highlights/18137547040586860" target="_blank" class="original-link">
+                                Wasabiii_ladyy's highlights (35th)
+                                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                            <a href="https://www.instagram.com/stories/highlights/18340194796268516" target="_blank" class="original-link">
+                                Posted on Instagram Highlights (10th)
+                                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-item">
+                <div class="artbox">
+                    <div class="image-container">
+                        <img src="assets/aw8v1.png" alt="artwork" class="active-img">
+                        <div class="zoom-lens"></div>
+                        <button class="zoom-btn" onclick="toggleZoom(this)">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="artinfo">
+                    <h2>Unnamed</h2>
+                    <div class="info-block">
+                        <span class="info-label"></span>
+                        <p class="info-text">a drawing i made on a kitchen cabinet door..</p>
+                    </div>
+                    <div class="artinfo-bottom">
+                        <div>
+                            <span class="info-label">Date and Time:</span>
+                            <p class="info-text">Unknown, 2026 ⋅ Unknown</p>
+                        </div>
+                        <div>
+                            <span class="info-label">Original link:</span>
+                            <a href="https://www.instagram.com/p/Db72PAMOHFA" target="_blank" class="original-link">
+                                Posted on Instagram
+                                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                            <a href="https://www.instagram.com/p/DemXWu1DmLn/?img_index=10" target="_blank" class="original-link">
+                                Posted on Instagram (Slide 10-12)
+                                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-item">
+                <div class="artbox">
+                    <div class="image-container multi-image" data-current-index="0">
+                        <img src="assets/aw9v1.png" alt="artwork 1" class="active-img">
+                        <img src="assets/aw9v2.png" alt="artwork 2" class="hidden">
+                        <div class="zoom-lens"></div>
+                        <button class="zoom-btn" onclick="toggleZoom(this)">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </button>
+                        <div class="carousel-counter">1 / 2</div>
+                        <button class="carousel-btn prev" onclick="changeSlide(this, -1)">
+                            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        </button>
+                        <button class="carousel-btn next" onclick="changeSlide(this, 1)">
+                            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
+                        <div class="carousel-dots">
+                            <div class="dot active"></div>
+                            <div class="dot"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="artinfo">
+                    <h2>Unnamed</h2>
+                    <div class="info-block">
+                        <span class="info-label"></span>
+                        <p class="info-text">i was practicing my own style, thats why i drew this one</p>
+                    </div>
+                    <div class="artinfo-bottom">
+                        <div>
+                            <span class="info-label">Date and Time:</span>
+                            <p class="info-text">August 11, 2026  ⋅  51m</p>
+                        </div>
+                        <div>
+                            <span class="info-label">Original link:</span>
+                            <a href="https://www.instagram.com/p/DemXWu1DmLn/?img_index=16" target="_blank" class="original-link">
+                                Posted on Instagram (Slide 16-18)
+                                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-item">
+                <div class="artbox">
+                    <div class="image-container">
+                        <img src="assets/aw10v1.png" alt="artwork" class="active-img">
+                        <div class="zoom-lens"></div>
+                        <button class="zoom-btn" onclick="toggleZoom(this)">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="artinfo">
+                    <h2>Gombik Reimagined</h2>
+                    <div class="info-block">
+                        <span class="info-label"></span>
+                        <p class="info-text">Reimagined version of my oc Gombik, which then i put so much meaning into it later...</p>
+                    </div>
+                    <div class="artinfo-bottom">
+                        <div>
+                            <span class="info-label">Date and Time:</span>
+                            <p class="info-text">August 12, 2026 ⋅ 39m - 3hr 16m</p>
+                        </div>
+                        <div>
+                            <span class="info-label">Original link:</span>
+                            <a href="https://www.instagram.com/stories/highlights/18340194796268516" target="_blank" class="original-link">
+                                Posted on Instagram Highlights (7th)
+                                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-item">
+                <div class="artbox">
+                    <div class="image-container multi-image" data-current-index="0">
+                        <img src="assets/aw11v1.png" alt="artwork 1" class="active-img">
+                        <img src="assets/aw11v2.png" alt="artwork 2" class="hidden">
+                        <div class="zoom-lens"></div>
+                        <button class="zoom-btn" onclick="toggleZoom(this)">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </button>
+                        <div class="carousel-counter">1 / 2</div>
+                        <button class="carousel-btn prev" onclick="changeSlide(this, -1)">
+                            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        </button>
+                        <button class="carousel-btn next" onclick="changeSlide(this, 1)">
+                            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
+                        <div class="carousel-dots">
+                            <div class="dot active"></div>
+                            <div class="dot"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="artinfo">
+                    <h2>Uyumsuzlar</h2>
+                    <div class="info-block">
+                        <span class="info-label"></span>
+                        <p class="info-text">this one is pretty deep actually.. ill probably keep it to myself.</p>
+                    </div>
+                    <div class="artinfo-bottom">
+                        <div>
+                            <span class="info-label">Date and Time:</span>
+                            <p class="info-text">July 30, 2026  ⋅  2hr 1m - 1hr 38m</p>
+                        </div>
+                        <div>
+                            <span class="info-label">Original link:</span>
+                            <a href="https://www.instagram.com/p/Db5SvezjhSV" target="_blank" class="original-link">
+                                Posted on Instagram
+                                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-item">
+                <div class="artbox">
+                    <div class="image-container">
+                        <img src="assets/aw12v1.png" alt="artwork" class="active-img">
+                        <div class="zoom-lens"></div>
+                        <button class="zoom-btn" onclick="toggleZoom(this)">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="artinfo">
+                    <h2>Albert Einstein</h2>
+                    <div class="info-block">
+                        <span class="info-label"></span>
+                        <p class="info-text">yup, its really him, punk ass einstein</p>
+                    </div>
+                    <div class="artinfo-bottom">
+                        <div>
+                            <span class="info-label">Date and Time:</span>
+                            <p class="info-text">August 18, 2026 ⋅ Unknown</p>
+                        </div>
+                        <div>
+                            <span class="info-label">Original link:</span>
+                            <a href="https://www.instagram.com/p/DcL5R5zsGxT" target="_blank" class="original-link">
+                                Posted on Instagram
+                                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-item">
+                <div class="artbox">
+                    <div class="image-container multi-image" data-current-index="0">
+                        <img src="assets/aw13v1.png" alt="artwork 1" class="active-img">
+                        <img src="assets/aw13v2.png" alt="artwork 2" class="hidden">
+                        <div class="zoom-lens"></div>
+                        <button class="zoom-btn" onclick="toggleZoom(this)">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </button>
+                        <div class="carousel-counter">1 / 2</div>
+                        <button class="carousel-btn prev" onclick="changeSlide(this, -1)">
+                            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        </button>
+                        <button class="carousel-btn next" onclick="changeSlide(this, 1)">
+                            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
+                        <div class="carousel-dots">
+                            <div class="dot active"></div>
+                            <div class="dot"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="artinfo">
+                    <h2>Second ever self portrait</h2>
+                    <div class="info-block">
+                        <span class="info-label"></span>
+                        <p class="info-text">at school, my laptops battery died because i didnt see any notifications saying my battery is dying, then i saw my reflection on the laptops screen. i felt inspired and when i opened the laptop, i started to draw my reflection.</p>
+                    </div>
+                    <div class="artinfo-bottom">
+                        <div>
+                            <span class="info-label">Date and Time:</span>
+                            <p class="info-text">December 02, 2026  ⋅  Unknown</p>
+                        </div>
+                        <div>
+                            <span class="info-label">Original link:</span>
+                            <a href="https://www.instagram.com/p/DgfDRLWNHHq" target="_blank" class="original-link">
+                                Posted on Instagram
+                                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-item">
+                <div class="artbox">
+                    <div class="image-container">
+                        <img src="assets/aw14v1.png" alt="artwork" class="active-img">
+                        <div class="zoom-lens"></div>
+                        <button class="zoom-btn" onclick="toggleZoom(this)">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="artinfo">
+                    <h2>Kafedeki mal</h2>
+                    <div class="info-block">
+                        <span class="info-label"></span>
+                        <p class="info-text">saw a guy yawning like this in the cafe i was sitting in</p>
+                    </div>
+                    <div class="artinfo-bottom">
+                        <div>
+                            <span class="info-label">Date and Time:</span>
+                            <p class="info-text">September 17, 2026 ⋅ 14m</p>
+                        </div>
+                        <div>
+                            <span class="info-label">Original link:</span>
+                            <a href="https://www.instagram.com/p/DemXWu1DmLn" target="_blank" class="original-link">
+                                Posted on Instagram (Slide 7, 8, 9)
+                                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-item">
+                <div class="artbox">
+                    <div class="image-container">
+                        <img src="assets/aw15v1.png" alt="artwork" class="active-img">
+                        <div class="zoom-lens"></div>
+                        <button class="zoom-btn" onclick="toggleZoom(this)">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="artinfo">
+                    <h2>Anti Gombik</h2>
+                    <div class="info-block">
+                        <span class="info-label"></span>
+                        <p class="info-text">anti of my oc gombik for october but never actually posted or continued</p>
+                    </div>
+                    <div class="artinfo-bottom">
+                        <div>
+                            <span class="info-label">Date and Time:</span>
+                            <p class="info-text">October 03, 2026 ⋅ 1hr 28m</p>
+                        </div>
+                        <div>
+                            <span class="info-label">Original link:</span>
+                            <a href="https://www.instagram.com/stories/highlights/18340194796268516" target="_blank" class="original-link">
+                                Posted on Instagram Highlights (29th)
+                                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+<div class="art-item">
+                <div class="artbox">
+                    <div class="image-container">
+                        <img src="assets/aw16v1.png" alt="artwork" class="active-img">
+                        <div class="zoom-lens"></div>
+                        <button class="zoom-btn" onclick="toggleZoom(this)">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="artinfo">
+                    <h2>Bibo</h2>
+                    <div class="info-block">
+                        <span class="info-label"></span>
+                        <p class="info-text">practicing lasso art part 4 or something. all i remember was naming this "bibo"</p>
+                    </div>
+                    <div class="artinfo-bottom">
+                        <div>
+                            <span class="info-label">Date and Time:</span>
+                            <p class="info-text">October 17, 2026 ⋅ 1hr 1m</p>
+                        </div>
+                        <div>
+                            <span class="info-label">Original link:</span>
+                            <a href="https://www.instagram.com/stories/highlights/18340194796268516" target="_blank" class="original-link">
+                                Posted on Instagram Highlights (46th)
+                                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-item">
+                <div class="artbox">
+                    <div class="image-container">
+                        <img src="assets/aw17v1.png" alt="artwork" class="active-img">
+                        <div class="zoom-lens"></div>
+                        <button class="zoom-btn" onclick="toggleZoom(this)">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="artinfo">
+                    <h2>Cibildak</h2>
+                    <div class="info-block">
+                        <span class="info-label"></span>
+                        <p class="info-text">dont ask if its me or not pls</p>
+                    </div>
+                    <div class="artinfo-bottom">
+                        <div>
+                            <span class="info-label">Date and Time:</span>
+                            <p class="info-text">October 28, 2026 ⋅ 40m</p>
+                        </div>
+                        <div>
+                            <span class="info-label">Original link:</span>
+                            <a href="https://www.instagram.com/stories/highlights/18340194796268516/" target="_blank" class="original-link">
+                                Posted on Instagram Highlights (38th)
+                                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-item">
+                <div class="artbox">
+                    <div class="image-container">
+                        <img src="assets/aw18v1.png" alt="artwork" class="active-img">
+                        <div class="zoom-lens"></div>
+                        <button class="zoom-btn" onclick="toggleZoom(this)">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="artinfo">
+                    <h2>Pinterest dude</h2>
+                    <div class="info-block">
+                        <span class="info-label"></span>
+                        <p class="info-text">i was on artblock and i needed to draw something to hold on my style so i got inspired from a hot dude on pinterest. its mostly traced</p>
+                    </div>
+                    <div class="artinfo-bottom">
+                        <div>
+                            <span class="info-label">Date and Time:</span>
+                            <p class="info-text">November 21, 2026 ⋅ 1hr 16m</p>
+                        </div>
+                        <div>
+                            <span class="info-label">Original link:</span>
+                            <a href="https://www.instagram.com/stories/highlights/18340194796268516/" target="_blank" class="original-link">
+                                Posted on Instagram Highlight (45th)
+                                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-item">
+                <div class="artbox">
+                    <div class="image-container">
+                        <img src="assets/aw19v1.png" alt="artwork" class="active-img">
+                        <div class="zoom-lens"></div>
+                        <button class="zoom-btn" onclick="toggleZoom(this)">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="artinfo">
+                    <h2>Internet kedisi</h2>
+                    <div class="info-block">
+                        <span class="info-label"></span>
+                        <p class="info-text">an irritated cat i saw on instagram reels and turned him into a drawing</p>
+                    </div>
+                    <div class="artinfo-bottom">
+                        <div>
+                            <span class="info-label">Date and Time:</span>
+                            <p class="info-text">September 16, 2026 ⋅ 17m</p>
+                        </div>
+                        <div>
+                            <span class="info-label">Original link:</span>
+                            <a href="https://www.instagram.com/stories/highlights/18340194796268516" target="_blank" class="original-link">
+                                Posted on Instagram Highlight (26th)
+                                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-item">
+                <div class="artbox">
+                    <div class="image-container multi-image" data-current-index="0">
+                        <img src="assets/aw20v1.png" alt="artwork 1" class="active-img">
+                        <img src="assets/aw20v2.png" alt="artwork 2" class="hidden">
+                        <div class="zoom-lens"></div>
+                        <button class="zoom-btn" onclick="toggleZoom(this)">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </button>
+                        <div class="carousel-counter">1 / 2</div>
+                        <button class="carousel-btn prev" onclick="changeSlide(this, -1)">
+                            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        </button>
+                        <button class="carousel-btn next" onclick="changeSlide(this, 1)">
+                            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
+                        <div class="carousel-dots">
+                            <div class="dot active"></div>
+                            <div class="dot"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="artinfo">
+                    <h2>Velvetmountary</h2>
+                    <div class="info-block">
+                        <span class="info-label">Description:</span>
+                        <p class="info-text">cunku nonchalant!!</p>
+                    </div>
+                    <div class="artinfo-bottom">
+                        <div>
+                            <span class="info-label">Date and Time:</span>
+                            <p class="info-text">September 07, 2026  ⋅  Dont even ask</p>
+                        </div>
+                        <div>
+                            <span class="info-label">Original link:</span>
+                            <a href="https://www.instagram.com/p/DeH-ksglYbE" target="_blank" class="original-link">
+                                Posted on Instagram
+                                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-item">
+                <div class="artbox">
+                    <div class="image-container">
+                        <img src="assets/aw22v1.png" alt="artwork" class="active-img">
+                        <div class="zoom-lens"></div>
+                        <button class="zoom-btn" onclick="toggleZoom(this)">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="artinfo">
+                    <h2>Elka Durağı</h2>
+                    <div class="info-block">
+                        <span class="info-label"></span>
+                        <p class="info-text">an album artwork commission named Elka Durağı that i made for @212luv on instagram, not out yet</p>
+                    </div>
+                    <div class="artinfo-bottom">
+                        <div>
+                            <span class="info-label">Date and Time:</span>
+                            <p class="info-text">August 12, 2026 ⋅ A lot..</p>
+                        </div>
+                        <div>
+                            <span class="info-label">Original link:</span>
+                            <a href="https://www.instagram.com/p/Dd-pl3KjNHL" target="_blank" class="original-link">
+                                Posted on Instagram
+                                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-item">
+                <div class="artbox">
+                    <div class="image-container">
+                        <img src="assets/aw23v1.png" alt="artwork" class="active-img">
+                        <div class="zoom-lens"></div>
+                        <button class="zoom-btn" onclick="toggleZoom(this)">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="artinfo">
+                    <h2>It</h2>
+                    <div class="info-block">
+                        <span class="info-label"></span>
+                        <p class="info-text">a reimagination of a scary bird like creature my friend saw in her nightmare. not quite close to the actual thing she saw, as my friend says but im happy with the design i came up with</p>
+                    </div>
+                    <div class="artinfo-bottom">
+                        <div>
+                            <span class="info-label">Date and Time:</span>
+                            <p class="info-text">August 05, 2026 ⋅ 1hr 13m</p>
+                        </div>
+                        <div>
+                            <span class="info-label">Original link:</span>
+                                Never posted it on public
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-item">
+                <div class="artbox">
+                    <div class="image-container">
+                        <img src="assets/aw24v1.png" alt="artwork" class="active-img">
+                        <div class="zoom-lens"></div>
+                        <button class="zoom-btn" onclick="toggleZoom(this)">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="artinfo">
+                    <h2>Yemenli</h2>
+                    <div class="info-block">
+                        <span class="info-label"></span>
+                        <p class="info-text">one of my favorites but i dont have much to say</p>
+                    </div>
+                    <div class="artinfo-bottom">
+                        <div>
+                            <span class="info-label">Date and Time:</span>
+                            <p class="info-text">August 13, 2026 ⋅ 3hr 24m</p>
+                        </div>
+                        <div>
+                            <span class="info-label">Original link:</span>
+                            <a href="https://www.instagram.com/p/DcD4wwlDLvm/?img_index=1" target="_blank" class="original-link">
+                                Posted on Instagram
+                                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-item">
+                <div class="artbox">
+                    <div class="image-container">
+                        <img src="assets/aw25v1.png" alt="artwork" class="active-img">
+                        <div class="zoom-lens"></div>
+                        <button class="zoom-btn" onclick="toggleZoom(this)">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="artinfo">
+                    <h2>Karahasan</h2>
+                    <div class="info-block">
+                        <span class="info-label"></span>
+                        <p class="info-text">aka the artwork that ive been showing on my stories so much but never really showed it full or posted</p>
+                    </div>
+                    <div class="artinfo-bottom">
+                        <div>
+                            <span class="info-label">Date and Time:</span>
+                            <p class="info-text">Unknown ⋅ A lot.</p>
+                        </div>
+                        <div>
+                            <span class="info-label">Original link:</span>
+                            <a href="https://www.instagram.com/p/DemXWu1DmLn" target="_blank" class="original-link">
+                                Posted on Instagram Highlight (40th)
+                                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-item">
+                <div class="artbox">
+                    <div class="image-container">
+                        <img src="assets/aw26v1.png" alt="artwork" class="active-img">
+                        <div class="zoom-lens"></div>
+                        <button class="zoom-btn" onclick="toggleZoom(this)">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="artinfo">
+                    <h2>Unnamed</h2>
+                    <div class="info-block">
+                        <span class="info-label"></span>
+                        <p class="info-text">inspired from a dirty glass reflection on my aunts house.</p>
+                    </div>
+                    <div class="artinfo-bottom">
+                        <div>
+                            <span class="info-label">Date and Time:</span>
+                            <p class="info-text">Unknown ⋅ Unknown</p>
+                        </div>
+                        <div>
+                            <span class="info-label">Original link:</span>
+                            <a href="https://www.instagram.com/p/DemXWu1DmLn" target="_blank" class="original-link">
+                                Posted on Instagram (Slide 7, 8, 9)
+                                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <footer class="footer">
+            nsrbzkrt.dev
+        </footer>
+
+        <script>
+            function toggleDropdown() {
+                const topBar = document.getElementById('topBar');
+                topBar.classList.toggle('open');
+            }
+
+            document.querySelectorAll('.image-container').forEach(container => {
+                const lens = container.querySelector('.zoom-lens');
+                
+                container.addEventListener('mousemove', moveLens);
+                container.addEventListener('mouseenter', () => {
+                    const activeImg = container.querySelector('.active-img');
+                    if(container.classList.contains('zoomed') && activeImg) {
+                        lens.style.backgroundImage = `url('${activeImg.src}')`;
+                    }
+                });
+
+                function moveLens(e) {
+                    const activeImg = container.querySelector('.active-img');
+                    if (!container.classList.contains('zoomed') || !activeImg) return;
+
+                    const rect = container.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+
+                    const lensWidth = lens.offsetWidth;
+                    const lensHeight = lens.offsetHeight;
+
+                    let lensX = x - lensWidth / 2;
+                    let lensY = y - lensHeight / 2;
+
+                    if (lensX < 0) lensX = 0;
+                    if (lensY < 0) lensY = 0;
+                    if (lensX > rect.width - lensWidth) lensX = rect.width - lensWidth;
+                    if (lensY > rect.height - lensHeight) lensY = rect.height - lensHeight;
+
+                    lens.style.left = `${lensX}px`;
+                    lens.style.top = `${lensY}px`;
+
+                    const zoomLevel = 2.5;
+                    const bgWidth = rect.width * zoomLevel;
+                    const bgHeight = rect.height * zoomLevel;
+                    
+                    lens.style.backgroundSize = `${bgWidth}px ${bgHeight}px`;
+                    
+                    const bgX = (x / rect.width) * bgWidth - lensWidth / 2;
+                    const bgY = (y / rect.height) * bgHeight - lensHeight / 2;
+
+                    lens.style.backgroundPosition = `-${bgX}px -${bgY}px`;
+                }
+            });
+
+            function toggleZoom(btn) {
+                const container = btn.closest('.image-container');
+                const lens = container.querySelector('.zoom-lens');
+                const activeImg = container.querySelector('.active-img');
+                
+                container.classList.toggle('zoomed');
+                btn.classList.toggle('active');
+
+                if (container.classList.contains('zoomed')) {
+                    lens.style.backgroundImage = `url('${activeImg.src}')`;
+                    lens.style.display = 'block';
+                } else {
+                    lens.style.display = 'none';
+                }
+            }
+
+            function changeSlide(btn, direction) {
+                const container = btn.closest('.image-container');
+                const images = container.querySelectorAll('img');
+                const dots = container.querySelectorAll('.carousel-dots .dot');
+                const counter = container.querySelector('.carousel-counter');
+                let currentIndex = parseInt(container.getAttribute('data-current-index'));
+                
+                images[currentIndex].classList.add('hidden');
+                images[currentIndex].classList.remove('active-img');
+                dots[currentIndex].classList.remove('active');
+
+                currentIndex += direction;
+
+                if (currentIndex >= images.length) currentIndex = 0;
+                if (currentIndex < 0) currentIndex = images.length - 1;
+
+                images[currentIndex].classList.remove('hidden');
+                images[currentIndex].classList.add('active-img');
+                dots[currentIndex].classList.add('active');
+
+                if (counter) {
+                    counter.textContent = `${currentIndex + 1} / ${images.length}`;
+                }
+
+                container.setAttribute('data-current-index', currentIndex);
+                
+                const lens = container.querySelector('.zoom-lens');
+                if (container.classList.contains('zoomed')) {
+                    lens.style.backgroundImage = `url('${images[currentIndex].src}')`;
+                }
+            }
+
+            function syncStatus() {
+                const now = new Date();
+                const trTime = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }));
+                const day = trTime.getDay();
+                const hour = trTime.getHours();
+                const isWeekend = (day === 0 || day === 6);
+
+                const dots = document.querySelectorAll('.sync-status');
+                let isBusy = false;
+                let statusText = 'Available';
+
+                if (isWeekend) {
+                    if (hour >= 0 && hour < 7) {
+                        isBusy = true;
+                        statusText = 'Busy, sleeping';
+                    }
+                } else {
+                    if (hour >= 23 || hour < 7) {
+                        isBusy = true;
+                        statusText = 'Busy, sleeping';
+                    } else if (hour >= 8 && hour < 17) {
+                        isBusy = true;
+                        statusText = 'Busy, at school (Available after 17:00)';
+                    }
+                }
+
+                dots.forEach(dot => {
+                    if (isBusy) {
+                        dot.classList.add('busy');
+                    } else {
+                        dot.classList.remove('busy');
+                    }
+                    dot.title = statusText;
+                });
+            }
+
+            syncStatus();
+            setInterval(syncStatus, 60000);
+        </script>
+
+    </body>
+</html>
